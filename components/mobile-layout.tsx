@@ -7,7 +7,7 @@ import {
   YouTubePlayer,
   type YouTubePlayerHandle,
 } from "@/components/youtube-player";
-import { ChaptersPanel } from "@/components/chapters-panel";
+import { ChaptersBookmarksTabs } from "@/components/chapters-bookmarks-tabs";
 import { QueuePanel } from "@/components/queue-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { InfoButton } from "@/components/info-button";
@@ -18,6 +18,7 @@ import { CategoryRenamePopover } from "@/components/category-rename-popover";
 import { WidgetsBar, type WidgetId } from "@/components/widgets/widgets-bar";
 import { canonicalUrl } from "@/lib/youtube";
 import { CATEGORY_COLORS, type Category, type Video } from "@/lib/types";
+import type { SortOption, WatchStatusFilter } from "@/lib/filters";
 
 type Props = {
   hydrated: boolean;
@@ -47,6 +48,25 @@ type Props = {
   /** Where playback resumes, in seconds. */
   startSeconds: number;
   enabledWidgets: WidgetId[];
+  // Bookmarks
+  onAddBookmark: (seconds: number, note: string) => void;
+  onEditBookmark: (bookmarkId: string, note: string) => void;
+  onDeleteBookmark: (bookmarkId: string) => void;
+  // Filters & sorting
+  status: WatchStatusFilter;
+  onStatusChange: (status: WatchStatusFilter) => void;
+  statusCounts: {
+    all: number;
+    unwatched: number;
+    watching: number;
+    completed: number;
+  };
+  sort: SortOption;
+  onSortChange: (sort: SortOption) => void;
+  search: string;
+  onSearchChange: (search: string) => void;
+  onClearFilters: () => void;
+  isCustomView: boolean;
 };
 
 export function MobileLayout(props: Props) {
@@ -142,15 +162,21 @@ export function MobileLayout(props: Props) {
         </div>
       )}
 
-      {/* Manual chapters / timestamps */}
+      {/* Chapters & Bookmarks Tabs */}
       {props.activeVideo && (
         <div className="shrink-0 border-b-2 border-black bg-stone-50 p-2 dark:border-zinc-100 dark:bg-zinc-950">
-          <ChaptersPanel
+          <ChaptersBookmarksTabs
             key={props.activeVideo.videoId}
             videoId={props.activeVideo.videoId}
+            durationSeconds={props.activeVideo.durationSeconds}
+            bookmarks={props.activeVideo.bookmarks ?? []}
+            onAddBookmark={props.onAddBookmark}
+            onEditBookmark={props.onEditBookmark}
+            onDeleteBookmark={props.onDeleteBookmark}
             onSeek={(s) => playerRef.current?.seekTo(s)}
             getCurrentTime={() => playerRef.current?.getCurrentTime() ?? null}
             getPlayerState={() => playerRef.current?.getPlayerState() ?? null}
+            variant="center"
           />
         </div>
       )}
@@ -196,7 +222,7 @@ export function MobileLayout(props: Props) {
         </div>
       </div>
 
-      {/* Queue list */}
+      {/* Queue list with Smart Filters */}
       <div className="min-h-0 flex-1">
         <QueuePanel
           videos={props.filteredVideos}
@@ -207,6 +233,17 @@ export function MobileLayout(props: Props) {
           onRemove={props.onRemoveVideo}
           onReset={props.onResetVideo}
           onReorder={props.onReorderVideos}
+          categories={props.categories}
+          activeCategoryId={props.activeCategoryId}
+          status={props.status}
+          onStatusChange={props.onStatusChange}
+          statusCounts={props.statusCounts}
+          sort={props.sort}
+          onSortChange={props.onSortChange}
+          search={props.search}
+          onSearchChange={props.onSearchChange}
+          onClearFilters={props.onClearFilters}
+          isCustomView={props.isCustomView}
         />
       </div>
 
@@ -243,14 +280,14 @@ export function MobileLayout(props: Props) {
         onClearAll={props.onClearAll}
       />
 
-      {editing && editingCategory && (
+      {editingCategory && editing && (
         <CategoryRenamePopover
           anchor={editing.rect}
           color={editingCategory.color ?? CATEGORY_COLORS[0]}
           name={editingCategory.name}
+          onClose={() => setEditing(null)}
           onRename={(name) => props.onRenameCategory(editingCategory.id, name)}
           onDelete={() => handleDeleteCategory(editingCategory.id)}
-          onClose={() => setEditing(null)}
         />
       )}
     </div>
@@ -262,58 +299,58 @@ function CatTab({
   name,
   count,
   active,
-  color,
   onSelect,
   onEdit,
   editing,
+  color,
 }: {
   id: string;
   name: string;
   count: number;
   active: boolean;
-  color?: string;
   onSelect: (id: string) => void;
   onEdit?: (id: string, rect: DOMRect) => void;
   editing?: boolean;
+  color?: string;
 }) {
+  const bg = color ?? "#FFFFFF";
   return (
     <div
-      className={`relative flex shrink-0 items-stretch border-2 transition-all ${
+      className={`flex items-center border-2 border-black transition-colors ${
         active
-          ? "border-black bg-black text-white brutal-shadow-sm dark:border-zinc-100 dark:bg-zinc-100 dark:text-black"
-          : "border-black bg-white text-black hover:bg-stone-200 dark:border-zinc-100 dark:bg-zinc-900 dark:text-zinc-100"
+          ? "brutal-shadow-sm dark:border-zinc-100"
+          : "hover:bg-stone-100 dark:border-zinc-100 dark:hover:bg-zinc-800"
       }`}
-      style={
-        !active && color
-          ? { backgroundColor: `${color}99`, color: "#000" }
-          : undefined
-      }
+      style={{
+        backgroundColor: active ? bg : undefined,
+      }}
     >
       <button
         type="button"
         onClick={() => onSelect(id)}
-        className="px-2.5 py-1 text-xs font-bold uppercase"
+        className="flex items-center gap-1 px-2 py-1 text-xs font-bold uppercase tracking-tight text-black dark:text-zinc-100"
       >
-        {name}{" "}
-        <span className="ml-1 font-mono text-[10px] opacity-70">{count}</span>
+        <span>{name}</span>
+        <span className="font-mono text-[10px] opacity-70">
+          ({count.toString().padStart(2, "0")})
+        </span>
       </button>
       {onEdit && (
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            onEdit(id, e.currentTarget.getBoundingClientRect());
+            const rect = (
+              e.currentTarget as HTMLElement
+            ).getBoundingClientRect();
+            onEdit(id, rect);
           }}
           aria-label={`Edit ${name}`}
-          className={`flex items-center justify-center border-l-2 px-1.5 transition-colors hover:bg-black hover:text-white ${
-            editing ? "bg-black text-white" : ""
-          } ${
-            active
-              ? "border-l-white/30 dark:border-l-black/30"
-              : "border-l-black dark:border-l-zinc-100"
+          className={`grid h-6 w-6 place-items-center border-l-2 border-black text-black hover:bg-black/10 dark:border-zinc-100 dark:text-zinc-100 ${
+            editing ? "bg-black/10" : ""
           }`}
         >
-          <Pencil className="h-3 w-3" strokeWidth={2.5} />
+          <Pencil className="h-3 w-3" />
         </button>
       )}
     </div>

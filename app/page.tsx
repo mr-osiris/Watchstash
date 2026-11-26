@@ -7,7 +7,7 @@ import { CategorySidebar } from "@/components/category-sidebar";
 import { QueuePanel } from "@/components/queue-panel";
 import { AddVideoBar } from "@/components/add-video-bar";
 import { YouTubePlayer, type YouTubePlayerHandle } from "@/components/youtube-player";
-import { ChaptersPanel } from "@/components/chapters-panel";
+import { ChaptersBookmarksTabs } from "@/components/chapters-bookmarks-tabs";
 import { HorizontalResizer } from "@/components/horizontal-resizer";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Resizer } from "@/components/resizer";
@@ -22,7 +22,6 @@ import {
   type PendingVideo,
 } from "@/components/category-picker-modal";
 import { usePersistentState } from "@/lib/storage";
-import { clearStorage } from "@/lib/storage";
 import { reorder } from "@/lib/dnd";
 import {
   DEFAULT_CATEGORIES,
@@ -31,7 +30,15 @@ import {
   type Category,
   type WatchstashState,
   type Video,
+  type Bookmark,
 } from "@/lib/types";
+import {
+  DEFAULT_VIEW_PREFS,
+  filterAndSortVideos,
+  getVideoStatus,
+  isCustomViewActive,
+  type ViewPrefs,
+} from "@/lib/filters";
 import {
   canonicalUrl,
   extractPlaylistId,
@@ -66,20 +73,44 @@ function clamp(value: number, min: number, max: number) {
 
 function ensureDefaults(s: WatchstashState): WatchstashState {
   const defaultById = Object.fromEntries(DEFAULT_CATEGORIES.map((c) => [c.id, c]));
-  const existingIds = new Set(s.categories.map((c) => c.id));
+  const existingIds = new Set((s.categories ?? []).map((c) => c.id));
   const base: Category[] = DEFAULT_CATEGORIES.filter((c) => !existingIds.has(c.id));
   // Backfill color onto stored default categories that predate the color field
-  const merged: Category[] = [
+  const mergedCategories: Category[] = [
     ...base,
-    ...s.categories.map((c) =>
+    ...(s.categories ?? []).map((c) =>
       !c.color && defaultById[c.id]?.color
         ? { ...c, color: defaultById[c.id].color }
         : c
     ),
   ];
+
+  // Defensive normalization for videos, bookmarks, and lastWatchedAt
+  const normalizedVideos: Video[] = (s.videos ?? []).map((v) => ({
+    ...v,
+    bookmarks: Array.isArray(v.bookmarks)
+      ? v.bookmarks.filter(
+          (b): b is Bookmark =>
+            Boolean(b) &&
+            typeof b.id === "string" &&
+            typeof b.seconds === "number" &&
+            !Number.isNaN(b.seconds) &&
+            typeof b.note === "string" &&
+            typeof b.createdAt === "number"
+        )
+      : [],
+    lastWatchedAt:
+      typeof v.lastWatchedAt === "number"
+        ? v.lastWatchedAt
+        : v.watchedSeconds > 0
+        ? v.addedAt
+        : undefined,
+  }));
+
   return {
     ...s,
-    categories: merged,
+    categories: mergedCategories,
+    videos: normalizedVideos,
     layout: s.layout ?? DEFAULT_LAYOUT,
   };
 }
@@ -132,8 +163,10 @@ export default function Home() {
   );
 
   const lastSaveRef = useRef<Record<string, number>>({});
+  const lastWatchedSaveRef = useRef<Record<string, number>>({});
   const playerRef = useRef<YouTubePlayerHandle>(null);
   const rightPanelRef = useRef<HTMLDivElement>(null);
+  const triggerAddBookmarkRef = useRef<(() => void) | null>(null);
 
   // Chapters panel: below the video (center) by default, movable to the sidebar.
   const [chaptersInSidebar, setChaptersInSidebar] = usePersistedValue(
@@ -156,6 +189,14 @@ export default function Home() {
     "watchstash:widgets:v1",
     []
   );
+
+  // Part B Feature 2: Smart View Preferences (sort & status tab persisted)
+  const [viewPrefs, setViewPrefs] = usePersistedValue<ViewPrefs>(
+    "watchstash:viewPrefs:v1",
+    DEFAULT_VIEW_PREFS
+  );
+  // Search query (not persisted across reloads)
+  const [searchQuery, setSearchQuery] = useState("");
 
   const handleSplitDrag = useCallback(
     (clientY: number) => {
@@ -202,7 +243,6 @@ export default function Home() {
   }, [setState]);
 
   const handleQueueDrag = useCallback((dx: number) => {
-    // Right resizer: drag left (negative dx) expands queue
     setState((s) => ({
       ...s,
       layout: {
@@ -216,7 +256,7 @@ export default function Home() {
     }));
   }, [setState]);
 
-  /* ---------- Counts ---------- */
+  /* ---------- Counts & Filters ---------- */
 
   const counts = useMemo(() => {
     const out: Record<string, number> = {};
@@ -226,10 +266,49 @@ export default function Home() {
     return out;
   }, [videos]);
 
-  const filteredVideos = useMemo(() => {
-    if (activeCategoryId === "__all__") return videos;
-    return videos.filter((v) => v.categoryId === activeCategoryId);
+  const statusCounts = useMemo(() => {
+    const categoryScopeVideos =
+      activeCategoryId === "__all__"
+        ? videos
+        : videos.filter((v) => v.categoryId === activeCategoryId);
+
+    let unwatched = 0;
+    let watching = 0;
+    let completed = 0;
+
+    for (const v of categoryScopeVideos) {
+      const s = getVideoStatus(v);
+      if (s === "completed") completed++;
+      else if (s === "watching") watching++;
+      else unwatched++;
+    }
+
+    return {
+      all: categoryScopeVideos.length,
+      unwatched,
+      watching,
+      completed,
+    };
   }, [videos, activeCategoryId]);
+
+  const filteredVideos = useMemo(() => {
+    return filterAndSortVideos(videos, {
+      categoryId: activeCategoryId,
+      status: viewPrefs.status,
+      sort: viewPrefs.sort,
+      search: searchQuery,
+    });
+  }, [videos, activeCategoryId, viewPrefs.status, viewPrefs.sort, searchQuery]);
+
+  const isCustomView = useMemo(
+    () => isCustomViewActive(viewPrefs.status, viewPrefs.sort, searchQuery),
+    [viewPrefs.status, viewPrefs.sort, searchQuery]
+  );
+
+  const handleClearFilters = useCallback(() => {
+    setViewPrefs((p) => ({ ...p, status: "all", sort: "added-desc" }));
+    setSearchQuery("");
+  }, [setViewPrefs]);
 
   const activeVideo = useMemo(
     () => videos.find((v) => v.id === activeVideoId) ?? null,
@@ -240,6 +319,25 @@ export default function Home() {
     if (activeCategoryId === "__all__") return "this view";
     return categories.find((c) => c.id === activeCategoryId)?.name ?? "this category";
   }, [activeCategoryId, categories]);
+
+  const contextualEmptyMessage = useMemo(() => {
+    if (videos.length === 0) return "No videos yet.";
+    if (searchQuery.trim() && filteredVideos.length === 0) {
+      return `No ${
+        viewPrefs.status !== "all" ? viewPrefs.status + " " : ""
+      }videos match "${searchQuery.trim()}".`;
+    }
+    if (viewPrefs.status !== "all" && filteredVideos.length === 0) {
+      return `No ${viewPrefs.status} videos in ${activeCategoryName}.`;
+    }
+    return `No videos in ${activeCategoryName}.`;
+  }, [
+    videos.length,
+    searchQuery,
+    filteredVideos.length,
+    viewPrefs.status,
+    activeCategoryName,
+  ]);
 
   /* ---------- Categories ---------- */
 
@@ -360,6 +458,7 @@ export default function Home() {
   const clearAll = useCallback(() => {
     resetState();
     lastSaveRef.current = {};
+    lastWatchedSaveRef.current = {};
     toast.success("Cleared all memory");
   }, [resetState]);
 
@@ -404,7 +503,6 @@ export default function Home() {
       const listId = extractPlaylistId(url);
       const videoId = extractVideoId(url);
 
-      // A playlist link (or a video opened from inside one) offers the choice.
       if (listId) {
         setPendingSingleId(videoId);
         setPlaylist(null);
@@ -472,6 +570,7 @@ export default function Home() {
           watchedSeconds: 0,
           completed: false,
           addedAt: Date.now(),
+          bookmarks: [],
         };
         return {
           ...s,
@@ -547,8 +646,6 @@ export default function Home() {
               ? { ...x, watchedSeconds: 0, completed: false }
               : x
           ),
-          // If the reset target is currently playing, drop it so the next click
-          // reloads from the start instead of continuing where it was.
           activeVideoId: s.activeVideoId === id ? null : s.activeVideoId,
         };
       });
@@ -596,9 +693,72 @@ export default function Home() {
     [setState, categories]
   );
 
+  /* ---------- Bookmarks ---------- */
+
+  const handleAddBookmark = useCallback(
+    (seconds: number, note: string) => {
+      if (!activeVideoId) return;
+      const newBookmark: Bookmark = {
+        id: `bm-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        seconds,
+        note,
+        createdAt: Date.now(),
+      };
+      setState((s) => ({
+        ...s,
+        videos: s.videos.map((v) =>
+          v.id === activeVideoId
+            ? {
+                ...v,
+                bookmarks: [...(v.bookmarks ?? []), newBookmark],
+              }
+            : v
+        ),
+      }));
+    },
+    [activeVideoId, setState]
+  );
+
+  const handleEditBookmark = useCallback(
+    (bookmarkId: string, note: string) => {
+      if (!activeVideoId) return;
+      setState((s) => ({
+        ...s,
+        videos: s.videos.map((v) =>
+          v.id === activeVideoId
+            ? {
+                ...v,
+                bookmarks: (v.bookmarks ?? []).map((b) =>
+                  b.id === bookmarkId ? { ...b, note } : b
+                ),
+              }
+            : v
+        ),
+      }));
+    },
+    [activeVideoId, setState]
+  );
+
+  const handleDeleteBookmark = useCallback(
+    (bookmarkId: string) => {
+      if (!activeVideoId) return;
+      setState((s) => ({
+        ...s,
+        videos: s.videos.map((v) =>
+          v.id === activeVideoId
+            ? {
+                ...v,
+                bookmarks: (v.bookmarks ?? []).filter((b) => b.id !== bookmarkId),
+              }
+            : v
+        ),
+      }));
+    },
+    [activeVideoId, setState]
+  );
+
   /* ---------- Playlists ---------- */
 
-  /** Drop every playlist video into a new folder or an existing one. */
   const addPlaylist = useCallback(
     (target: { type: "new" } | { type: "category"; id: string }) => {
       if (!playlist) return;
@@ -646,6 +806,7 @@ export default function Home() {
             watchedSeconds: 0,
             completed: false,
             addedAt: now + i,
+            bookmarks: [],
           }));
         addedCount = fresh.length;
 
@@ -673,12 +834,19 @@ export default function Home() {
     [playlist, setState, closePlaylist]
   );
 
-  /* ---------- Playback ---------- */
+  /* ---------- Playback & Throttled Progress ---------- */
 
   const handleProgress = useCallback(
     (currentSeconds: number, durationSeconds: number) => {
       const id = activeVideoId;
       if (!id) return;
+
+      const now = Date.now();
+      const lastWatchedSaved = lastWatchedSaveRef.current[id] ?? 0;
+      const shouldSaveWatchedAt = now - lastWatchedSaved >= 15000;
+      if (shouldSaveWatchedAt) {
+        lastWatchedSaveRef.current[id] = now;
+      }
 
       // auto-complete at 95%+
       if (
@@ -697,6 +865,7 @@ export default function Home() {
                     completed: true,
                     watchedSeconds: durationSeconds,
                     durationSeconds,
+                    lastWatchedAt: now,
                   }
                 : x
             ),
@@ -705,7 +874,6 @@ export default function Home() {
         return;
       }
 
-      const now = Date.now();
       const last = lastSaveRef.current[id] ?? 0;
       if (now - last < 1500) return;
       lastSaveRef.current[id] = now;
@@ -719,6 +887,9 @@ export default function Home() {
                 watchedSeconds: Math.max(v.watchedSeconds, currentSeconds),
                 durationSeconds:
                   durationSeconds > 0 ? durationSeconds : v.durationSeconds,
+                lastWatchedAt: shouldSaveWatchedAt
+                  ? now
+                  : v.lastWatchedAt ?? (v.watchedSeconds > 0 ? v.addedAt : now),
               }
             : v
         ),
@@ -729,6 +900,8 @@ export default function Home() {
 
   const handleEnded = useCallback(() => {
     if (!activeVideoId) return;
+    const now = Date.now();
+    lastWatchedSaveRef.current[activeVideoId] = now;
     setState((s) => ({
       ...s,
       videos: s.videos.map((v) =>
@@ -737,6 +910,7 @@ export default function Home() {
               ...v,
               completed: true,
               watchedSeconds: v.durationSeconds || v.watchedSeconds,
+              lastWatchedAt: now,
             }
           : v
       ),
@@ -771,6 +945,15 @@ export default function Home() {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (isEditable(e.target)) return;
+
+      // Shortcut "B": trigger bookmark add
+      if (e.key === "b" || e.key === "B") {
+        if (activeVideoId && triggerAddBookmarkRef.current) {
+          e.preventDefault();
+          triggerAddBookmarkRef.current();
+          return;
+        }
+      }
 
       if (e.key === "Escape") {
         if (pickerOpen) return; // dialog handles it
@@ -809,10 +992,6 @@ export default function Home() {
   const resumeSeconds =
     activeVideo && !activeVideo.completed ? activeVideo.watchedSeconds : 0;
 
-
-  // Wait for persisted prefs so data-saver users never mount the full UI
-  // (thumbnails, widgets, player iframe) only to tear it down a frame later.
-  // The splash screen covers this first frame anyway.
   if (!hydrated) {
     return <div className="h-dvh w-full bg-stone-100 dark:bg-zinc-950" />;
   }
@@ -829,11 +1008,7 @@ export default function Home() {
           filteredVideos={filteredVideos}
           activeVideo={activeVideo}
           activeVideoId={activeVideoId}
-          emptyMessage={
-            videos.length === 0
-              ? "No videos yet."
-              : `No videos in ${activeCategoryName}.`
-          }
+          emptyMessage={contextualEmptyMessage}
           pickerLoading={pickerLoading}
           onAddUrl={handleAddUrl}
           onSelectCategory={selectCategory}
@@ -844,6 +1019,12 @@ export default function Home() {
           onEnded={handleEnded}
           startSeconds={resumeSeconds}
           onExit={() => setDataSaver(false)}
+          status={viewPrefs.status}
+          onStatusChange={(status) => setViewPrefs((p) => ({ ...p, status }))}
+          sort={viewPrefs.sort}
+          onSortChange={(sort) => setViewPrefs((p) => ({ ...p, sort }))}
+          search={searchQuery}
+          onSearchChange={setSearchQuery}
         />
         <CategoryPickerModal
           open={pickerOpen}
@@ -892,11 +1073,7 @@ export default function Home() {
           filteredVideos={filteredVideos}
           activeVideo={activeVideo}
           activeVideoId={activeVideoId}
-          emptyMessage={
-            videos.length === 0
-              ? "No videos yet."
-              : `No videos in ${activeCategoryName}.`
-          }
+          emptyMessage={contextualEmptyMessage}
           pickerLoading={pickerLoading}
           onAddUrl={handleAddUrl}
           onSelectCategory={selectCategory}
@@ -914,6 +1091,18 @@ export default function Home() {
           onEnded={handleEnded}
           startSeconds={resumeSeconds}
           enabledWidgets={enabledWidgets}
+          onAddBookmark={handleAddBookmark}
+          onEditBookmark={handleEditBookmark}
+          onDeleteBookmark={handleDeleteBookmark}
+          status={viewPrefs.status}
+          onStatusChange={(status) => setViewPrefs((p) => ({ ...p, status }))}
+          statusCounts={statusCounts}
+          sort={viewPrefs.sort}
+          onSortChange={(sort) => setViewPrefs((p) => ({ ...p, sort }))}
+          search={searchQuery}
+          onSearchChange={setSearchQuery}
+          onClearFilters={handleClearFilters}
+          isCustomView={isCustomView}
         />
         <CategoryPickerModal
           open={pickerOpen}
@@ -1013,14 +1202,20 @@ export default function Home() {
 
               {!chaptersInSidebar && (
                 <div className="mx-2 shrink-0">
-                  <ChaptersPanel
+                  <ChaptersBookmarksTabs
                     key={activeVideo.videoId}
                     videoId={activeVideo.videoId}
+                    durationSeconds={activeVideo.durationSeconds}
+                    bookmarks={activeVideo.bookmarks ?? []}
+                    onAddBookmark={handleAddBookmark}
+                    onEditBookmark={handleEditBookmark}
+                    onDeleteBookmark={handleDeleteBookmark}
                     onSeek={(s) => playerRef.current?.seekTo(s)}
                     getCurrentTime={() => playerRef.current?.getCurrentTime() ?? null}
                     getPlayerState={() => playerRef.current?.getPlayerState() ?? null}
                     variant="center"
                     onMove={() => setChaptersInSidebar(true)}
+                    onTriggerAddBookmarkRef={triggerAddBookmarkRef}
                   />
                 </div>
               )}
@@ -1037,7 +1232,7 @@ export default function Home() {
         ariaLabel="Resize queue"
       />
 
-      {/* Right panel — Queue, optionally split with Chapters on top */}
+      {/* Right panel — Queue, optionally split with Chapters/Bookmarks on top */}
       <div
         ref={rightPanelRef}
         className="hidden shrink-0 lg:flex lg:flex-col"
@@ -1049,14 +1244,20 @@ export default function Home() {
               className="min-h-0 shrink-0 overflow-hidden"
               style={{ height: `${sidebarSplit * 100}%` }}
             >
-              <ChaptersPanel
+              <ChaptersBookmarksTabs
                 key={activeVideo.videoId}
                 videoId={activeVideo.videoId}
+                durationSeconds={activeVideo.durationSeconds}
+                bookmarks={activeVideo.bookmarks ?? []}
+                onAddBookmark={handleAddBookmark}
+                onEditBookmark={handleEditBookmark}
+                onDeleteBookmark={handleDeleteBookmark}
                 onSeek={(s) => playerRef.current?.seekTo(s)}
                 getCurrentTime={() => playerRef.current?.getCurrentTime() ?? null}
                 getPlayerState={() => playerRef.current?.getPlayerState() ?? null}
                 variant="sidebar"
                 onMove={() => setChaptersInSidebar(false)}
+                onTriggerAddBookmarkRef={triggerAddBookmarkRef}
               />
             </div>
             <HorizontalResizer
@@ -1067,16 +1268,23 @@ export default function Home() {
               <QueuePanel
                 videos={filteredVideos}
                 activeVideoId={activeVideoId}
-                emptyMessage={
-                  videos.length === 0
-                    ? "No videos yet."
-                    : `No videos in ${activeCategoryName}.`
-                }
+                emptyMessage={contextualEmptyMessage}
                 onSelect={selectVideo}
                 onComplete={completeVideo}
                 onRemove={removeVideo}
                 onReset={resetVideo}
                 onReorder={reorderVideos}
+                categories={categories}
+                activeCategoryId={activeCategoryId}
+                status={viewPrefs.status}
+                onStatusChange={(status) => setViewPrefs((p) => ({ ...p, status }))}
+                statusCounts={statusCounts}
+                sort={viewPrefs.sort}
+                onSortChange={(sort) => setViewPrefs((p) => ({ ...p, sort }))}
+                search={searchQuery}
+                onSearchChange={setSearchQuery}
+                onClearFilters={handleClearFilters}
+                isCustomView={isCustomView}
               />
             </div>
           </>
@@ -1084,16 +1292,23 @@ export default function Home() {
           <QueuePanel
             videos={filteredVideos}
             activeVideoId={activeVideoId}
-            emptyMessage={
-              videos.length === 0
-                ? "No videos yet."
-                : `No videos in ${activeCategoryName}.`
-            }
+            emptyMessage={contextualEmptyMessage}
             onSelect={selectVideo}
             onComplete={completeVideo}
             onRemove={removeVideo}
             onReset={resetVideo}
             onReorder={reorderVideos}
+            categories={categories}
+            activeCategoryId={activeCategoryId}
+            status={viewPrefs.status}
+            onStatusChange={(status) => setViewPrefs((p) => ({ ...p, status }))}
+            statusCounts={statusCounts}
+            sort={viewPrefs.sort}
+            onSortChange={(sort) => setViewPrefs((p) => ({ ...p, sort }))}
+            search={searchQuery}
+            onSearchChange={setSearchQuery}
+            onClearFilters={handleClearFilters}
+            isCustomView={isCustomView}
           />
         )}
       </div>

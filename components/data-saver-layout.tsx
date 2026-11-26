@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Feather } from "lucide-react";
 import { FAB_CLASS } from "@/components/fab";
 import { YouTubePlayer } from "@/components/youtube-player";
-import { canonicalUrl } from "@/lib/youtube";
+import { canonicalUrl, formatDuration } from "@/lib/youtube";
 import type { Category, Video } from "@/lib/types";
+import type { SortOption, WatchStatusFilter } from "@/lib/filters";
 
 /**
  * Bare-bones view: player + plain text queue. No thumbnails, widgets,
@@ -34,6 +35,13 @@ type Props = {
   /** Where playback resumes, in seconds. */
   startSeconds: number;
   onExit: () => void;
+  // Filters & sorting for data saver
+  status?: WatchStatusFilter;
+  onStatusChange?: (status: WatchStatusFilter) => void;
+  sort?: SortOption;
+  onSortChange?: (sort: SortOption) => void;
+  search?: string;
+  onSearchChange?: (search: string) => void;
 };
 
 export function DataSaverLayout(props: Props) {
@@ -64,6 +72,7 @@ export function DataSaverLayout(props: Props) {
             className="h-8 w-full min-w-0 border border-zinc-400 bg-transparent px-2 dark:border-zinc-600"
           />
         </form>
+
         <select
           value={props.activeCategoryId}
           onChange={(e) => props.onSelectCategory(e.target.value)}
@@ -77,6 +86,37 @@ export function DataSaverLayout(props: Props) {
             </option>
           ))}
         </select>
+
+        {props.onStatusChange && (
+          <select
+            value={props.status ?? "all"}
+            onChange={(e) =>
+              props.onStatusChange?.(e.target.value as WatchStatusFilter)
+            }
+            aria-label="Filter status"
+            className="h-8 border border-zinc-400 bg-transparent px-1 dark:border-zinc-600 dark:bg-black"
+          >
+            <option value="all">Status: All</option>
+            <option value="unwatched">Unwatched</option>
+            <option value="watching">Watching</option>
+            <option value="completed">Completed</option>
+          </select>
+        )}
+
+        {props.onSortChange && (
+          <select
+            value={props.sort ?? "added-desc"}
+            onChange={(e) => props.onSortChange?.(e.target.value as SortOption)}
+            aria-label="Sort by"
+            className="h-8 border border-zinc-400 bg-transparent px-1 dark:border-zinc-600 dark:bg-black"
+          >
+            <option value="added-desc">Recently added</option>
+            <option value="watched-desc">Last watched</option>
+            <option value="duration-asc">Duration (shortest)</option>
+            <option value="duration-desc">Duration (longest)</option>
+          </select>
+        )}
+
         <button
           type="button"
           onClick={props.onExit}
@@ -86,7 +126,7 @@ export function DataSaverLayout(props: Props) {
         </button>
       </div>
 
-      {/* Capped width: a smaller player makes YouTube pick a lower quality. */}
+      {/* Capped width player */}
       <div className="mx-auto w-full max-w-[640px] shrink-0">
         <YouTubePlayer
           videoId={
@@ -99,18 +139,45 @@ export function DataSaverLayout(props: Props) {
           onEnded={props.onEnded}
         />
         {props.activeVideo && (
-          <p className="truncate px-2 py-1 text-sm">
-            {props.activeVideo.title}
-            {" · "}
-            <a
-              href={canonicalUrl(props.activeVideo.videoId)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              YouTube
-            </a>
-          </p>
+          <div className="px-2 py-1">
+            <p className="truncate text-sm">
+              {props.activeVideo.title}
+              {" · "}
+              <a
+                href={canonicalUrl(props.activeVideo.videoId)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                YouTube
+              </a>
+            </p>
+
+            {/* Read-only Bookmarks in Data Saver layout */}
+            {props.activeVideo.bookmarks &&
+              props.activeVideo.bookmarks.length > 0 && (
+                <div className="mt-1 border-t border-zinc-200 py-1 text-xs dark:border-zinc-800">
+                  <span className="font-bold opacity-75">
+                    Bookmarks ({props.activeVideo.bookmarks.length}):
+                  </span>
+                  <ul className="mt-1 flex flex-col gap-0.5">
+                    {props.activeVideo.bookmarks.map((bm) => (
+                      <li key={bm.id} className="flex items-center gap-2">
+                        <a
+                          href={`${canonicalUrl(props.activeVideo!.videoId)}&t=${bm.seconds}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono font-bold text-red-600 underline dark:text-red-400"
+                        >
+                          {formatDuration(bm.seconds)}
+                        </a>
+                        <span className="truncate">{bm.note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+          </div>
         )}
       </div>
 
@@ -122,7 +189,10 @@ export function DataSaverLayout(props: Props) {
             const active = v.id === props.activeVideoId;
             const pct =
               v.durationSeconds > 0
-                ? Math.min(100, Math.round((v.watchedSeconds / v.durationSeconds) * 100))
+                ? Math.min(
+                    100,
+                    Math.round((v.watchedSeconds / v.durationSeconds) * 100)
+                  )
                 : 0;
             return (
               <li
@@ -134,7 +204,9 @@ export function DataSaverLayout(props: Props) {
                 <input
                   type="checkbox"
                   checked={v.completed}
-                  onChange={(e) => props.onCompleteVideo(v.id, e.target.checked)}
+                  onChange={(e) =>
+                    props.onCompleteVideo(v.id, e.target.checked)
+                  }
                   aria-label="Mark complete"
                 />
                 <button
@@ -146,7 +218,9 @@ export function DataSaverLayout(props: Props) {
                 >
                   {v.title}
                 </button>
-                <span className="shrink-0 tabular-nums opacity-60">{pct}%</span>
+                <span className="shrink-0 tabular-nums opacity-60">
+                  {pct}%
+                </span>
                 <button
                   type="button"
                   onClick={() => props.onRemoveVideo(v.id)}

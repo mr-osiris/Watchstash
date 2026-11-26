@@ -1,11 +1,13 @@
 "use client";
 
-import { ExternalLink, GripVertical, RotateCcw, Trash2 } from "lucide-react";
+import { Bookmark as BookmarkIcon, ExternalLink, GripVertical, RotateCcw, Trash2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { canonicalUrl, formatDuration, thumbnailUrl } from "@/lib/youtube";
 import { useDragReorder } from "@/lib/dnd";
-import type { Video } from "@/lib/types";
+import type { Category, Video } from "@/lib/types";
+import { QueueFilters } from "./queue-filters";
+import type { SortOption, WatchStatusFilter } from "@/lib/filters";
 
 type Props = {
   videos: Video[];
@@ -16,6 +18,23 @@ type Props = {
   onRemove: (id: string) => void;
   onReset: (id: string) => void;
   onReorder: (fromId: string, toId: string) => void;
+  // Part B Feature 2 additions
+  categories?: Category[];
+  activeCategoryId?: string;
+  status?: WatchStatusFilter;
+  onStatusChange?: (status: WatchStatusFilter) => void;
+  statusCounts?: {
+    all: number;
+    unwatched: number;
+    watching: number;
+    completed: number;
+  };
+  sort?: SortOption;
+  onSortChange?: (sort: SortOption) => void;
+  search?: string;
+  onSearchChange?: (search: string) => void;
+  onClearFilters?: () => void;
+  isCustomView?: boolean;
 };
 
 export function QueuePanel({
@@ -27,11 +46,24 @@ export function QueuePanel({
   onRemove,
   onReset,
   onReorder,
+  categories = [],
+  activeCategoryId,
+  status = "all",
+  onStatusChange,
+  statusCounts,
+  sort = "added-desc",
+  onSortChange,
+  search = "",
+  onSearchChange,
+  onClearFilters,
+  isCustomView = false,
 }: Props) {
   const dnd = useDragReorder(onReorder);
+  const categoryMap = new Map(categories.map((c) => [c.id, c]));
 
   return (
     <div className="dotted-bg flex h-full w-full flex-col border-l-2 border-black bg-stone-50 dark:border-zinc-100 dark:bg-zinc-950">
+      {/* Header */}
       <div className="flex items-center justify-between border-b-2 border-black bg-yellow-300 px-3 py-2 brutal-shadow dark:border-zinc-100 dark:text-black">
         <h2 className="text-sm font-black uppercase tracking-tight">Queue</h2>
         <span className="font-mono text-xs font-bold">
@@ -39,18 +71,44 @@ export function QueuePanel({
         </span>
       </div>
 
+      {/* Smart Filters & Sort Controls */}
+      {onStatusChange && onSortChange && onSearchChange && onClearFilters && statusCounts && (
+        <QueueFilters
+          status={status}
+          onStatusChange={onStatusChange}
+          statusCounts={statusCounts}
+          sort={sort}
+          onSortChange={onSortChange}
+          search={search}
+          onSearchChange={onSearchChange}
+          onClearFilters={onClearFilters}
+          isCustomView={isCustomView}
+        />
+      )}
+
+      {/* Video List */}
       <ScrollArea className="min-h-0 flex-1">
         {videos.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-1 px-4 py-12 text-center">
             <p className="text-sm font-bold uppercase">
               {emptyMessage ?? "Empty queue"}
             </p>
-            <p className="font-mono text-[10px] uppercase opacity-60">
-              Paste a URL above
-            </p>
+            {isCustomView ? (
+              <button
+                type="button"
+                onClick={onClearFilters}
+                className="mt-2 border-2 border-black bg-yellow-300 px-2 py-1 font-mono text-[10px] font-bold uppercase text-black hover:bg-yellow-400 dark:border-zinc-100"
+              >
+                Clear filters
+              </button>
+            ) : (
+              <p className="font-mono text-[10px] uppercase opacity-60">
+                Paste a URL above
+              </p>
+            )}
           </div>
         ) : (
-          <ul className="flex flex-col" onDragEnd={dnd.onDragEnd}>
+          <ul className="flex flex-col" onDragEnd={isCustomView ? undefined : dnd.onDragEnd}>
             {videos.map((v) => {
               const pct =
                 v.durationSeconds > 0
@@ -60,14 +118,22 @@ export function QueuePanel({
                     )
                   : 0;
               const active = v.id === activeVideoId;
-              const dragging = dnd.draggingId === v.id;
-              const dropTarget = dnd.overId === v.id && dnd.draggingId !== v.id;
+              const dragging = !isCustomView && dnd.draggingId === v.id;
+              const dropTarget =
+                !isCustomView && dnd.overId === v.id && dnd.draggingId !== v.id;
+              const category = categoryMap.get(v.categoryId);
+              const showCategoryChip = activeCategoryId === "__all__" && category;
+              const bookmarkCount = v.bookmarks?.length ?? 0;
 
               return (
                 <li
                   key={v.id}
-                  draggable
+                  draggable={!isCustomView}
                   onDragStart={(e) => {
+                    if (isCustomView) {
+                      e.preventDefault();
+                      return;
+                    }
                     dnd.onDragStart(v.id)(e);
                     try {
                       e.dataTransfer.setData(
@@ -78,9 +144,9 @@ export function QueuePanel({
                       // ignore
                     }
                   }}
-                  onDragOver={dnd.onDragOver(v.id)}
-                  onDragLeave={dnd.onDragLeave(v.id)}
-                  onDrop={dnd.onDrop(v.id)}
+                  onDragOver={isCustomView ? undefined : dnd.onDragOver(v.id)}
+                  onDragLeave={isCustomView ? undefined : dnd.onDragLeave(v.id)}
+                  onDrop={isCustomView ? undefined : dnd.onDrop(v.id)}
                   className={`group relative border-b-2 border-black bg-white transition-colors hover:bg-stone-100 dark:border-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 ${
                     dragging ? "opacity-40" : ""
                   } ${dropTarget ? "border-t-4 border-t-red-500" : ""}`}
@@ -93,7 +159,16 @@ export function QueuePanel({
                   )}
                   <div className="flex items-start gap-1.5 p-2">
                     <span
-                      className="mt-1 flex cursor-grab items-center text-black/40 active:cursor-grabbing dark:text-zinc-400"
+                      className={`mt-1 flex items-center ${
+                        isCustomView
+                          ? "cursor-not-allowed opacity-25"
+                          : "cursor-grab text-black/40 active:cursor-grabbing dark:text-zinc-400"
+                      }`}
+                      title={
+                        isCustomView
+                          ? "Clear sort/filters to reorder"
+                          : "Drag to reorder"
+                      }
                       aria-hidden
                     >
                       <GripVertical className="h-3.5 w-3.5" />
@@ -133,11 +208,30 @@ export function QueuePanel({
                         >
                           {v.title}
                         </p>
-                        {v.author && (
-                          <p className="truncate font-mono text-[10px] uppercase opacity-60">
-                            {v.author}
-                          </p>
-                        )}
+                        <div className="flex flex-wrap items-center gap-1">
+                          {v.author && (
+                            <span className="truncate font-mono text-[10px] uppercase opacity-60">
+                              {v.author}
+                            </span>
+                          )}
+                          {showCategoryChip && (
+                            <span
+                              className="border border-black px-1 font-mono text-[8.5px] font-bold uppercase text-black"
+                              style={{ backgroundColor: category?.color ?? "#FDE047" }}
+                            >
+                              {category?.name}
+                            </span>
+                          )}
+                          {bookmarkCount > 0 && (
+                            <span
+                              className="inline-flex items-center gap-0.5 border border-black bg-yellow-200 px-1 font-mono text-[8.5px] font-black uppercase text-black dark:border-zinc-100 dark:bg-yellow-400"
+                              title={`${bookmarkCount} bookmark${bookmarkCount === 1 ? "" : "s"}`}
+                            >
+                              <BookmarkIcon className="h-2 w-2 text-red-600" />
+                              <span>{bookmarkCount}</span>
+                            </span>
+                          )}
+                        </div>
                         <div className="mt-0.5 flex items-center gap-1.5">
                           <div className="h-1.5 flex-1 border border-black bg-white dark:border-zinc-100 dark:bg-zinc-800">
                             <div
