@@ -5,6 +5,13 @@ export type Category = {
   color?: string; // hex bg color
 };
 
+export type Bookmark = {
+  id: string;
+  seconds: number;
+  note: string;
+  createdAt: number;
+};
+
 export type Video = {
   id: string;
   videoId: string;
@@ -16,6 +23,8 @@ export type Video = {
   watchedSeconds: number;
   completed: boolean;
   addedAt: number;
+  bookmarks?: Bookmark[];
+  lastWatchedAt?: number; // epoch ms
 };
 
 export type Layout = {
