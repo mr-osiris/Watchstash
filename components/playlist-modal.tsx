@@ -1,6 +1,7 @@
 "use client";
 
 import { FolderPlus, Loader2, PlaySquare, X } from "lucide-react";
+import { normalizeCategoryColor } from "@/lib/colors";
 import {
   Dialog,
   DialogContent,
@@ -53,7 +54,7 @@ export function PlaylistModal({
         showCloseButton={false}
         className="flex max-h-[85dvh] flex-col overflow-hidden border-2 border-black bg-white p-0 sm:max-w-lg brutal-shadow dark:border-zinc-100 dark:bg-zinc-900"
       >
-        <DialogHeader className="shrink-0 border-b-2 border-black bg-yellow-300 px-4 py-2 dark:border-zinc-100 dark:text-black">
+        <DialogHeader className="shrink-0 border-b-2 border-black bg-[var(--brand)] px-4 py-2 text-[var(--brand-ink)] dark:border-zinc-100">
           <DialogTitle className="text-base font-black uppercase tracking-tight">
             Playlist detected
           </DialogTitle>
@@ -77,7 +78,7 @@ export function PlaylistModal({
                 <button
                   type="button"
                   onClick={onAddSingleVideo}
-                  className="border-2 border-black bg-white px-3 py-1.5 text-xs font-black uppercase tracking-tight brutal-shadow-sm hover:bg-yellow-300 dark:border-zinc-100 dark:bg-zinc-950 dark:hover:text-black"
+                  className="border-2 border-black bg-white px-3 py-1.5 text-xs font-black uppercase tracking-tight brutal-shadow-sm hover:bg-[var(--paper)] dark:border-zinc-100 dark:bg-zinc-950 dark:hover:text-black"
                 >
                   Add just the video instead
                 </button>
@@ -96,7 +97,7 @@ export function PlaylistModal({
                   {totalSeconds > 0 ? ` · ${formatDuration(totalSeconds)}` : ""}
                 </p>
                 {playlist.videos.length >= 100 && (
-                  <p className="mt-1 font-mono text-[10px] uppercase text-red-600">
+                  <p className="mt-1 font-mono text-[10px] uppercase text-[var(--danger)]">
                     Only the first 100 videos can be read
                   </p>
                 )}
@@ -105,7 +106,7 @@ export function PlaylistModal({
               <button
                 type="button"
                 onClick={onAddToNewFolder}
-                className="flex w-full items-center justify-center gap-2 border-2 border-black bg-black px-3 py-2.5 text-xs font-black uppercase tracking-tight text-white brutal-shadow-sm hover:bg-zinc-800 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100 dark:bg-zinc-100 dark:text-black"
+                className="flex w-full items-center justify-center gap-2 border-2 border-black bg-[var(--accent)] px-3 py-2.5 text-xs font-black uppercase tracking-tight text-[var(--accent-ink)] brutal-shadow-sm hover:brightness-105 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
               >
                 <FolderPlus className="h-4 w-4" strokeWidth={3} />
                 <span className="truncate">
@@ -118,7 +119,7 @@ export function PlaylistModal({
               </p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {categories.map((c) => {
-                  const color = c.color ?? CATEGORY_COLORS[0];
+                  const color = normalizeCategoryColor(c.color ?? CATEGORY_COLORS[0]);
                   return (
                     <button
                       key={c.id}
@@ -141,7 +142,7 @@ export function PlaylistModal({
                 <button
                   type="button"
                   onClick={onAddSingleVideo}
-                  className="mt-3 flex w-full items-center justify-center gap-1.5 border-2 border-black bg-white py-1.5 text-xs font-bold uppercase hover:bg-yellow-300 dark:border-zinc-100 dark:bg-zinc-950 dark:hover:text-black"
+                  className="mt-3 flex w-full items-center justify-center gap-1.5 border-2 border-black bg-white py-1.5 text-xs font-bold uppercase hover:bg-[var(--paper)] dark:border-zinc-100 dark:bg-zinc-950 dark:hover:text-black"
                 >
                   <PlaySquare className="h-3.5 w-3.5" />
                   Just this one video

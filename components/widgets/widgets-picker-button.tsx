@@ -45,17 +45,17 @@ export function WidgetsPickerButton({ enabled, onChange }: Props) {
     <div ref={rootRef} className="relative">
       {open && (
         <div
-          className="absolute bottom-full right-0 mb-3 w-52 border-[3px] border-black bg-white shadow-[3px_3px_0_0_#000] dark:border-zinc-100 dark:bg-zinc-900 dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.9)]"
+          className="absolute bottom-full right-0 mb-3 w-52 border-[3px] border-black bg-white shadow-[3px_3px_0_0_#000] dark:border-zinc-100 dark:bg-zinc-900 dark:shadow-[3px_3px_0_0_rgba(237,239,255,0.9)]"
           style={{ animation: "widget-slide-up 0.18s ease-out" }}
         >
-          <div className="border-b-[3px] border-black bg-yellow-300 px-3 py-1.5 text-xs font-black uppercase tracking-tight text-black dark:border-zinc-100">
+          <div className="border-b-[3px] border-black bg-[var(--brand)] px-3 py-1.5 text-xs font-black uppercase tracking-tight text-[var(--brand-ink)] dark:border-zinc-100">
             Widgets
           </div>
           <div className="flex flex-col p-1.5">
             {WIDGETS.map((w) => (
               <label
                 key={w.id}
-                className="flex cursor-pointer items-center gap-2 px-1.5 py-1.5 text-[11px] font-black uppercase tracking-tight hover:bg-yellow-300 dark:hover:text-black"
+                className="flex cursor-pointer items-center gap-2 px-1.5 py-1.5 text-[11px] font-black uppercase tracking-tight hover:bg-[var(--paper)]"
               >
                 <Checkbox
                   checked={enabled.includes(w.id)}

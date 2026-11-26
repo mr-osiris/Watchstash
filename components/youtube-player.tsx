@@ -294,7 +294,7 @@ export const YouTubePlayer = forwardRef<
 
       {videoId && playerErrorCode !== null && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/85 p-4">
-          <div className="border-2 border-yellow-300 bg-black p-4 text-center max-w-sm">
+          <div className="border-2 border-[var(--brand)] bg-black p-4 text-center max-w-sm">
             <p className="text-sm font-black uppercase text-white leading-snug">
               {isEmbedBlocked
                 ? "Embedding blocked by rights holder."
@@ -306,7 +306,7 @@ export const YouTubePlayer = forwardRef<
             <div className="mt-3">
               <button
                 type="button"
-                className="border-2 border-yellow-300 bg-yellow-300 px-3 py-1.5 text-xs font-black uppercase text-black hover:bg-yellow-400 transition-colors"
+                className="border-2 border-[var(--brand)] bg-[var(--brand)] px-3 py-1.5 text-xs font-black uppercase text-[var(--brand-ink)] hover:brightness-110 transition-colors"
                 onClick={() => {
                   if (!watchUrl) return;
                   window.open(watchUrl, "_blank", "noopener,noreferrer");

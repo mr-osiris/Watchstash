@@ -66,7 +66,7 @@ export function ChaptersBookmarksTabs({
       }}
       title={sidebar ? "Move back below video" : "Move to sidebar"}
       aria-label={sidebar ? "Move back below video" : "Move to sidebar"}
-      className="grid h-6 w-6 shrink-0 place-items-center border-2 border-black bg-white text-black hover:bg-yellow-300 active:translate-x-px active:translate-y-px dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-yellow-300 dark:hover:text-black"
+      className="grid h-6 w-6 shrink-0 place-items-center border-2 border-black bg-white text-black hover:bg-[var(--paper)] active:translate-x-px active:translate-y-px dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-[var(--paper)]"
     >
       {sidebar ? (
         <Undo2 className="h-3.5 w-3.5" strokeWidth={3} />
@@ -83,7 +83,7 @@ export function ChaptersBookmarksTabs({
         className="dotted-bg flex h-full w-full flex-col border-l-2 border-black bg-stone-50 dark:border-zinc-100 dark:bg-zinc-950"
         style={{ animation: "widget-slide-up 0.18s ease-out" }}
       >
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-black bg-yellow-300 px-2 py-1.5 brutal-shadow dark:border-zinc-100 dark:text-black">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-black bg-[var(--brand)] px-2 py-1.5 text-[var(--brand-ink)] brutal-shadow dark:border-zinc-100">
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -91,7 +91,7 @@ export function ChaptersBookmarksTabs({
               className={`flex items-center gap-1 border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-tight transition-colors ${
                 activeTab === "chapters"
                   ? "bg-white text-black brutal-shadow-sm dark:bg-zinc-900 dark:text-zinc-100"
-                  : "bg-transparent text-black/70 hover:bg-yellow-400/50 hover:text-black"
+                  : "bg-transparent text-[var(--brand-ink)]/80 hover:bg-white/20 hover:text-[var(--brand-ink)]"
               }`}
             >
               <List className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -104,7 +104,7 @@ export function ChaptersBookmarksTabs({
               className={`flex items-center gap-1 border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-tight transition-colors ${
                 activeTab === "bookmarks"
                   ? "bg-white text-black brutal-shadow-sm dark:bg-zinc-900 dark:text-zinc-100"
-                  : "bg-transparent text-black/70 hover:bg-yellow-400/50 hover:text-black"
+                  : "bg-transparent text-[var(--brand-ink)]/80 hover:bg-white/20 hover:text-[var(--brand-ink)]"
               }`}
             >
               <BookmarkIcon className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -160,7 +160,7 @@ export function ChaptersBookmarksTabs({
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            className="grid h-6 w-6 place-items-center border-2 border-black bg-white text-xs font-black hover:bg-yellow-300 dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100"
+            className="grid h-6 w-6 place-items-center border-2 border-black bg-white text-xs font-black hover:bg-[var(--paper)] dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-[var(--paper)]"
           >
             <span aria-hidden>{open ? "▲" : "▼"}</span>
           </button>
@@ -174,7 +174,7 @@ export function ChaptersBookmarksTabs({
             }}
             className={`border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-tight transition-colors ${
               open && activeTab === "chapters"
-                ? "bg-yellow-300 text-black dark:text-black"
+                ? "bg-[var(--brand)] text-[var(--brand-ink)]"
                 : "bg-white hover:bg-stone-100 dark:bg-zinc-950 dark:text-zinc-100"
             }`}
           >
@@ -190,7 +190,7 @@ export function ChaptersBookmarksTabs({
             }}
             className={`flex items-center gap-1 border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-tight transition-colors ${
               open && activeTab === "bookmarks"
-                ? "bg-yellow-300 text-black dark:text-black"
+                ? "bg-[var(--brand)] text-[var(--brand-ink)]"
                 : "bg-white hover:bg-stone-100 dark:bg-zinc-950 dark:text-zinc-100"
             }`}
           >
@@ -215,7 +215,7 @@ export function ChaptersBookmarksTabs({
               }, 50);
             }}
             title="Add Bookmark (B)"
-            className="flex items-center gap-1 border border-black bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase hover:bg-yellow-300 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-yellow-300 dark:hover:text-black"
+            className="flex items-center gap-1 border border-black bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[var(--accent-ink)] hover:brightness-105 dark:border-zinc-100"
           >
             <BookmarkIcon className="h-2.5 w-2.5" />
             <span>+ Note (B)</span>

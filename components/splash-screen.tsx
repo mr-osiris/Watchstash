@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Layers } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { Brand } from "@/components/brand";
 
 const TOTAL_MS = 2000;
@@ -19,7 +19,7 @@ export function SplashScreen() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-stone-100 dark:bg-zinc-950"
+      className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-[var(--paper)] text-[var(--ink)]"
       style={{
         animation: `watchstash-splash-fade ${TOTAL_MS}ms ease-in-out forwards`,
       }}
@@ -30,16 +30,16 @@ export function SplashScreen() {
           animation: `watchstash-splash-pop ${TOTAL_MS}ms ease-out forwards`,
         }}
       >
-        <div className="grid h-16 w-16 place-items-center border-2 border-black bg-yellow-300 brutal-shadow dark:border-zinc-100 dark:text-black">
-          <Layers className="h-8 w-8" strokeWidth={2.5} />
+        <div className="brutal-shadow">
+          <Logo size={64} />
         </div>
-        <h1 className="text-2xl font-black uppercase tracking-tight">
-          Welcome to <Brand />
+        <h1 className="text-2xl font-black uppercase tracking-tight text-[var(--ink)]">
+          Welcome to <Brand on="paper" />
         </h1>
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider opacity-75">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink)] opacity-75">
           Your personal stash of videos
         </span>
-        <span className="font-mono text-[10px] font-bold uppercase opacity-50">
+        <span className="font-mono text-[10px] font-bold uppercase text-[var(--ink)] opacity-50">
           Loading…
         </span>
       </div>

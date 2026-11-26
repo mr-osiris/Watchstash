@@ -93,10 +93,10 @@ export function QueueFilters({
               key={tab}
               type="button"
               onClick={() => onStatusChange(tab)}
-              className={`flex items-center gap-1 border-2 border-black px-1.5 py-0.5 text-[10px] font-black uppercase tracking-tight transition-colors ${
+              className={`flex items-center gap-1 border-2 border-black px-1.5 py-0.5 text-[10px] font-black uppercase tracking-tight transition-colors dark:border-zinc-100 ${
                 active
-                  ? "bg-yellow-300 text-black brutal-shadow-sm dark:bg-yellow-400 dark:text-black"
-                  : "bg-white text-black/70 hover:bg-stone-200 hover:text-black dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  ? "bg-[var(--brand)] text-[var(--brand-ink)] brutal-shadow-sm"
+                  : "bg-[var(--surface)] text-[var(--ink)]/80 hover:bg-[var(--paper)] hover:text-[var(--ink)]"
               }`}
             >
               <span>{tab}</span>
@@ -131,7 +131,7 @@ export function QueueFilters({
             type="button"
             onClick={onClearFilters}
             aria-label="Clear all filters and sorting"
-            className="border border-black bg-red-100 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-red-700 hover:bg-red-200 dark:border-zinc-100 dark:bg-red-950 dark:text-red-300 dark:hover:bg-red-900"
+            className="border border-black bg-[var(--danger)]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-[var(--danger)] hover:bg-[var(--danger)]/25 dark:border-zinc-100"
           >
             Clear filters
           </button>

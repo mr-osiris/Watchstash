@@ -164,7 +164,7 @@ export function ChaptersPanel({
       }}
       title={sidebar ? "Move back below video" : "Move to sidebar"}
       aria-label={sidebar ? "Move chapters back below video" : "Move chapters to sidebar"}
-      className="grid h-6 w-6 shrink-0 place-items-center border-2 border-black bg-white text-black hover:bg-yellow-300 active:translate-x-px active:translate-y-px dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-yellow-300 dark:hover:text-black"
+      className="grid h-6 w-6 shrink-0 place-items-center border-2 border-black bg-white text-black hover:bg-[var(--paper)] active:translate-x-px active:translate-y-px dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-[var(--paper)]"
     >
       {sidebar ? (
         <Undo2 className="h-3.5 w-3.5" strokeWidth={3} />
@@ -189,7 +189,7 @@ export function ChaptersPanel({
         className="w-full resize-y border-2 border-black bg-white px-2 py-1.5 font-mono text-xs text-black placeholder:text-black/40 focus:outline-none dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-100/40"
       />
       {notice && (
-        <p className="font-mono text-[10px] uppercase text-red-600">{notice}</p>
+        <p className="font-mono text-[10px] uppercase text-[var(--danger)]">{notice}</p>
       )}
       <button
         type="button"
@@ -213,10 +213,10 @@ export function ChaptersPanel({
             <button
               type="button"
               onClick={() => onSeek(c.seconds)}
-              className={`shrink-0 border-2 border-black px-1.5 py-0.5 font-mono text-[11px] font-black text-black transition-colors active:translate-x-px active:translate-y-px dark:border-black ${
+              className={`shrink-0 border-2 border-black px-1.5 py-0.5 font-mono text-[11px] font-black transition-colors active:translate-x-px active:translate-y-px dark:border-black ${
                 i === activeIndex
-                  ? "bg-yellow-300 hover:bg-yellow-400"
-                  : "bg-orange-400 hover:bg-orange-500"
+                  ? "bg-[var(--brand)] text-[var(--brand-ink)]"
+                  : "bg-[var(--accent)] text-[var(--accent-ink)] hover:brightness-105"
               }`}
             >
               {formatDuration(c.seconds)}
@@ -249,7 +249,7 @@ export function ChaptersPanel({
         className="dotted-bg flex h-full w-full flex-col border-l-2 border-black bg-stone-50 dark:border-zinc-100 dark:bg-zinc-950"
         style={{ animation: "widget-slide-up 0.18s ease-out" }}
       >
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-black bg-yellow-300 px-3 py-2 brutal-shadow dark:border-zinc-100 dark:text-black">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-black bg-[var(--brand)] px-3 py-2 text-[var(--brand-ink)] brutal-shadow dark:border-zinc-100">
           <div className="flex items-center gap-2">
             <h2 className="text-sm font-black uppercase tracking-tight">
               Chapters
@@ -279,7 +279,7 @@ export function ChaptersPanel({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black uppercase tracking-tight hover:bg-yellow-300 dark:hover:bg-yellow-300 dark:hover:text-black ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black uppercase tracking-tight hover:bg-[var(--paper)] dark:hover:bg-[var(--paper)] ${
             onMove ? "flex-1" : "w-full"
           }`}
         >

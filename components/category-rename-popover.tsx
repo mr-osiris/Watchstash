@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { normalizeCategoryColor } from "@/lib/colors";
 
 const POPOVER_WIDTH = 224; // matches w-56
 const MARGIN = 8;
@@ -79,6 +80,8 @@ export function CategoryRenamePopover({
   );
   const top = anchor.bottom + 6;
 
+  const normalizedColor = normalizeCategoryColor(color);
+
   return (
     <form
       ref={ref}
@@ -88,7 +91,7 @@ export function CategoryRenamePopover({
         top,
         left,
         width: POPOVER_WIDTH,
-        backgroundColor: color,
+        backgroundColor: normalizedColor,
       }}
       className="z-50 flex flex-col gap-2 border-[3px] border-black p-2 shadow-[4px_4px_0_0_#000] dark:border-black"
     >
@@ -98,7 +101,7 @@ export function CategoryRenamePopover({
         onChange={(e) => setValue(e.target.value)}
         maxLength={40}
         aria-label="Category name"
-        style={{ backgroundColor: color }}
+        style={{ backgroundColor: normalizedColor }}
         className="h-9 w-full border-2 border-black px-2 text-sm font-bold uppercase text-black placeholder:text-black/40 focus:outline-none"
       />
       <div className="flex gap-2">
@@ -114,7 +117,7 @@ export function CategoryRenamePopover({
             onClose();
             onDelete();
           }}
-          className="flex-1 border-2 border-black bg-white px-2 py-1.5 text-xs font-black uppercase tracking-tight text-black hover:bg-red-500 hover:text-white active:translate-x-px active:translate-y-px"
+          className="flex-1 border-2 border-black bg-white px-2 py-1.5 text-xs font-black uppercase tracking-tight text-black hover:bg-[var(--danger)] hover:text-white active:translate-x-px active:translate-y-px"
         >
           Delete
         </button>

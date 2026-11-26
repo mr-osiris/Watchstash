@@ -56,7 +56,7 @@ export function Resizer({ onDrag, onCommit, ariaLabel = "Resize panel" }: Props)
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      className="group relative z-10 w-1 shrink-0 cursor-col-resize bg-black transition-colors hover:bg-red-500 dark:bg-zinc-100"
+      className="group relative z-10 w-1 shrink-0 cursor-col-resize bg-black transition-colors hover:bg-[var(--accent)] dark:bg-zinc-100"
     >
       {/* Hit area expander */}
       <div className="absolute inset-y-0 -left-1.5 -right-1.5" aria-hidden />

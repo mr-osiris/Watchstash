@@ -13,8 +13,10 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useConfirm } from "@/components/confirm-modal";
 import { CategoryRenamePopover } from "@/components/category-rename-popover";
 import { Brand } from "@/components/brand";
+import { Logo } from "@/components/logo";
 import { useDragReorder } from "@/lib/dnd";
 import { CATEGORY_COLORS, type Category } from "@/lib/types";
+import { normalizeCategoryColor } from "@/lib/colors";
 
 const VIDEO_MIME = "application/x-watchstash-video";
 
@@ -42,15 +44,19 @@ const HATCH = "repeating-linear-gradient(-45deg,transparent 0px,transparent 5px,
 const HATCH_DARK = "repeating-linear-gradient(-45deg,transparent 0px,transparent 5px,rgba(255,255,255,0.13) 5px,rgba(255,255,255,0.13) 6px)";
 
 function catStyle(color: string, active: boolean, dark = false) {
+  const norm = normalizeCategoryColor(color);
   if (active) {
     return {
-      backgroundColor: color,
+      backgroundColor: norm,
       backgroundImage: dark ? HATCH_DARK : HATCH,
-      boxShadow: dark ? "2px 2px 0 0 rgba(255,255,255,0.9)" : "2px 2px 0 0 #000",
+      boxShadow: dark ? "2px 2px 0 0 rgba(237,239,255,0.9)" : "2px 2px 0 0 var(--ink, #0C1233)",
+      color: "var(--ink, #0C1233)",
     };
   }
   return {
-    backgroundColor: dark ? `${color}22` : `${color}33`,
+    backgroundColor: norm,
+    opacity: dark ? 0.45 : 0.65,
+    color: "var(--ink, #0C1233)",
   };
 }
 
@@ -120,13 +126,16 @@ export function CategorySidebar({
     : [];
 
   return (
-    <aside className="dotted-bg flex h-full w-full flex-col gap-2 border-r-2 border-black bg-stone-50 p-2 dark:border-zinc-100 dark:bg-zinc-950">
+    <aside className="dotted-bg flex h-full w-full flex-col gap-2 border-r-2 border-black bg-[var(--surface)] p-2 dark:border-zinc-100">
       {/* Brand header */}
-      <div className="flex items-center justify-between border-2 border-black bg-yellow-300 px-2 py-2 brutal-shadow dark:border-zinc-100 dark:text-black">
-        <h1 className="text-base font-black tracking-tight uppercase">
-          <Brand />
-        </h1>
-        <span className="font-mono text-[10px] font-bold">v1</span>
+      <div className="flex items-center justify-between border-2 border-black bg-[var(--brand)] px-2 py-2 text-[var(--brand-ink)] brutal-shadow dark:border-zinc-100">
+        <div className="flex items-center gap-1.5">
+          <Logo size={22} />
+          <h1 className="text-base font-black tracking-tight uppercase">
+            <Brand on="brand" />
+          </h1>
+        </div>
+        <span className="font-mono text-[10px] font-bold text-[var(--accent)]">v1</span>
       </div>
 
       <ScrollArea className="-mx-1 flex-1 px-1">
@@ -137,8 +146,8 @@ export function CategorySidebar({
             onClick={() => onSelect("__all__")}
             className={`flex h-9 items-center justify-between border-2 border-black px-2 text-sm font-bold uppercase transition-all dark:border-zinc-100 ${
               activeId === "__all__"
-                ? "bg-black text-white brutal-shadow dark:bg-zinc-100 dark:text-black"
-                : "bg-white hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                ? "bg-[var(--brand)] text-[var(--brand-ink)] brutal-shadow"
+                : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--paper)]"
             }`}
           >
             <span>All</span>
@@ -147,7 +156,7 @@ export function CategorySidebar({
 
           {categories.map((c) => {
             const active = c.id === activeId;
-            const color = c.color ?? CATEGORY_COLORS[0];
+            const color = normalizeCategoryColor(c.color ?? CATEGORY_COLORS[0]);
             const dragging = dnd.draggingId === c.id;
             const dropTarget = dnd.overId === c.id && dnd.draggingId !== c.id;
             const videoOver = videoDropTarget === c.id;
@@ -185,23 +194,27 @@ export function CategorySidebar({
                 }}
                 className={`group relative flex h-9 items-center border-2 transition-all ${
                   videoOver
-                    ? "border-red-500 ring-2 ring-red-500"
+                    ? "border-[var(--danger)] ring-2 ring-[var(--danger)]"
                     : "border-black dark:border-zinc-100"
                 } ${dragging ? "opacity-40" : ""} ${dropTarget ? "translate-y-px" : ""} ${
                   videoOver ? "translate-y-px brutal-shadow-sm" : ""
-                }`}
+                } ${active ? "translate-y-px" : "hover:brightness-95"}`}
                 style={
                   active
                     ? {
                         backgroundColor: color,
                         backgroundImage: HATCH,
-                        boxShadow: "2px 2px 0 0 #000",
+                        boxShadow: "2px 2px 0 0 var(--ink, #000)",
+                        color: "var(--ink)",
                       }
-                    : { backgroundColor: `${color}99` }
+                    : {
+                        backgroundColor: color,
+                        color: "var(--ink)",
+                      }
                 }
               >
                 <span
-                  className="flex h-full cursor-grab items-center pl-1 pr-0.5 opacity-60 active:cursor-grabbing"
+                  className="flex h-full cursor-grab items-center pl-1 pr-0.5 opacity-60 active:cursor-grabbing text-[var(--ink)]"
                   aria-hidden
                 >
                   <GripVertical className="h-3.5 w-3.5" />
@@ -209,7 +222,7 @@ export function CategorySidebar({
                 <button
                   type="button"
                   onClick={() => onSelect(c.id)}
-                  className="flex min-w-0 flex-1 items-center justify-between gap-2 px-1 text-sm font-bold uppercase text-black"
+                  className="flex min-w-0 flex-1 items-center justify-between gap-2 px-1 text-sm font-bold uppercase text-[var(--ink)]"
                 >
                   <span className="truncate">{c.name}</span>
                   <span className="shrink-0 font-mono text-xs opacity-80">
@@ -259,7 +272,7 @@ export function CategorySidebar({
 
       {/* Pending delete panel */}
       {pendingCategory && (
-        <div className="border-2 border-black bg-red-500 p-2 text-xs font-bold text-white brutal-shadow dark:border-zinc-100">
+        <div className="border-2 border-black bg-[var(--danger)] p-2 text-xs font-bold text-white brutal-shadow dark:border-zinc-100">
           <p className="mb-1.5 leading-snug">
             DELETE &ldquo;{pendingCategory.name.toUpperCase()}&rdquo;?{" "}
             <span className="font-mono font-normal">
@@ -276,7 +289,7 @@ export function CategorySidebar({
                   onRemove(pendingCategory.id, t.id);
                   setPendingDelete(null);
                 }}
-                className="border-2 border-black bg-white px-2 py-1 text-left text-black uppercase hover:bg-yellow-300 dark:border-zinc-900"
+                className="border-2 border-black bg-white px-2 py-1 text-left text-black uppercase hover:bg-[var(--paper)] dark:border-zinc-900"
               >
                 → {t.name}
               </button>
@@ -294,7 +307,7 @@ export function CategorySidebar({
                   setPendingDelete(null);
                 }
               }}
-              className="border-2 border-black bg-black px-2 py-1 text-left uppercase hover:bg-zinc-800 dark:border-zinc-100"
+              className="border-2 border-black bg-[var(--danger)] px-2 py-1 text-left uppercase text-white hover:brightness-90 dark:border-zinc-100"
             >
               Delete videos too
             </button>
@@ -337,7 +350,7 @@ export function CategorySidebar({
                   });
                   if (ok) onClearCategory(c.id);
                 }}
-                className="flex items-center gap-1 px-1.5 py-1 text-left text-[11px] font-bold uppercase hover:bg-red-500 hover:text-white"
+                className="flex items-center gap-1 px-1.5 py-1 text-left text-[11px] font-bold uppercase hover:bg-[var(--danger)] hover:text-white"
               >
                 <X className="h-3 w-3" />
                 <span>Clear {c.name}</span>
@@ -355,7 +368,7 @@ export function CategorySidebar({
                 });
                 if (ok) onClearAll();
               }}
-              className="flex items-center gap-1 border-t-2 border-black px-1.5 py-1 text-left text-[11px] font-black uppercase text-red-700 hover:bg-red-500 hover:text-white dark:border-zinc-100"
+              className="flex items-center gap-1 border-t-2 border-black px-1.5 py-1 text-left text-[11px] font-black uppercase text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white dark:border-zinc-100"
             >
               <Trash2 className="h-3 w-3" />
               <span>Clear All</span>
@@ -375,7 +388,7 @@ export function CategorySidebar({
         <button
           type="submit"
           aria-label="Add category"
-          className="grid h-9 w-9 shrink-0 place-items-center border-2 border-black bg-yellow-300 hover:bg-yellow-400 active:translate-x-px active:translate-y-px dark:border-zinc-100 dark:text-black"
+          className="grid h-9 w-9 shrink-0 place-items-center border-2 border-black bg-[var(--accent)] text-[var(--accent-ink)] hover:brightness-105 active:translate-x-px active:translate-y-px dark:border-zinc-100"
         >
           <Plus className="h-4 w-4" strokeWidth={3} />
         </button>

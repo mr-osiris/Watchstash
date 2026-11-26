@@ -61,7 +61,7 @@ export function WidgetsBar({ enabled }: { enabled: WidgetId[] }) {
             animation: "widget-slide-up 0.18s ease-out",
           }}
         >
-          <div className="flex items-center justify-between border-b-2 border-black bg-yellow-300 px-3 py-1.5 dark:border-zinc-100 dark:text-black">
+          <div className="flex items-center justify-between border-b-2 border-black bg-[var(--brand)] px-3 py-1.5 text-[var(--brand-ink)] dark:border-zinc-100">
             <h3 className="text-xs font-black uppercase tracking-tight">
               {WIDGETS.find((w) => w.id === shown)?.title}
             </h3>
@@ -126,13 +126,13 @@ function NavButton({
       className={`relative flex flex-1 min-w-[90px] items-center justify-center gap-1.5 border-2 border-black px-2 py-1.5 text-[11px] font-black uppercase tracking-tight transition-all dark:border-zinc-100 ${
         active
           ? "bg-black text-white brutal-shadow-sm dark:bg-zinc-100 dark:text-black"
-          : "bg-white text-black hover:bg-yellow-300 active:translate-x-px active:translate-y-px dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-yellow-300 dark:hover:text-black"
+          : "bg-white text-black hover:bg-[var(--paper)] active:translate-x-px active:translate-y-px dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-[var(--paper)]"
       }`}
     >
       {icon}
       <span>{label}</span>
       {badge && (
-        <span className="absolute -top-2 -right-2 border-2 border-black bg-red-500 px-1 py-px font-mono text-[9px] font-bold text-white dark:border-zinc-100">
+        <span className="absolute -top-2 -right-2 border-2 border-black bg-[var(--accent)] px-1 py-px font-mono text-[9px] font-bold text-[var(--accent-ink)] dark:border-zinc-100">
           {badge}
         </span>
       )}

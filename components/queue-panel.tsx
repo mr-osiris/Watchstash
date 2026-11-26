@@ -6,6 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { canonicalUrl, formatDuration, thumbnailUrl } from "@/lib/youtube";
 import { useDragReorder } from "@/lib/dnd";
 import type { Category, Video } from "@/lib/types";
+import { normalizeCategoryColor } from "@/lib/colors";
 import { QueueFilters } from "./queue-filters";
 import type { SortOption, WatchStatusFilter } from "@/lib/filters";
 
@@ -64,9 +65,9 @@ export function QueuePanel({
   return (
     <div className="dotted-bg flex h-full w-full flex-col border-l-2 border-black bg-stone-50 dark:border-zinc-100 dark:bg-zinc-950">
       {/* Header */}
-      <div className="flex items-center justify-between border-b-2 border-black bg-yellow-300 px-3 py-2 brutal-shadow dark:border-zinc-100 dark:text-black">
+      <div className="flex items-center justify-between border-b-2 border-black bg-[var(--brand)] px-3 py-2 text-[var(--brand-ink)] brutal-shadow dark:border-zinc-100">
         <h2 className="text-sm font-black uppercase tracking-tight">Queue</h2>
-        <span className="font-mono text-xs font-bold">
+        <span className="font-mono text-xs font-bold text-[var(--accent)]">
           {videos.length.toString().padStart(2, "0")}
         </span>
       </div>
@@ -97,7 +98,7 @@ export function QueuePanel({
               <button
                 type="button"
                 onClick={onClearFilters}
-                className="mt-2 border-2 border-black bg-yellow-300 px-2 py-1 font-mono text-[10px] font-bold uppercase text-black hover:bg-yellow-400 dark:border-zinc-100"
+                className="mt-2 border-2 border-black bg-[var(--accent)] px-2 py-1 font-mono text-[10px] font-bold uppercase text-[var(--accent-ink)] hover:brightness-105 dark:border-zinc-100"
               >
                 Clear filters
               </button>
@@ -149,11 +150,11 @@ export function QueuePanel({
                   onDrop={isCustomView ? undefined : dnd.onDrop(v.id)}
                   className={`group relative border-b-2 border-black bg-white transition-colors hover:bg-stone-100 dark:border-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 ${
                     dragging ? "opacity-40" : ""
-                  } ${dropTarget ? "border-t-4 border-t-red-500" : ""}`}
+                  } ${dropTarget ? "border-t-4 border-t-[var(--accent)]" : ""}`}
                 >
                   {active && !v.completed && (
                     <span
-                      className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-red-600"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-[var(--brand)]"
                       aria-hidden
                     />
                   )}
@@ -185,7 +186,7 @@ export function QueuePanel({
                       onClick={() => onSelect(v.id)}
                       className="flex flex-1 gap-2 text-left"
                     >
-                      <div className="relative h-12 w-20 shrink-0 overflow-hidden border-2 border-black bg-stone-200 dark:border-zinc-100">
+                      <div className="relative h-12 w-20 shrink-0 overflow-hidden border-2 border-black bg-[var(--brand)]/15 text-[var(--brand-text)] dark:border-zinc-100">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={v.thumbnail || thumbnailUrl(v.videoId)}
@@ -217,17 +218,17 @@ export function QueuePanel({
                           {showCategoryChip && (
                             <span
                               className="border border-black px-1 font-mono text-[8.5px] font-bold uppercase text-black"
-                              style={{ backgroundColor: category?.color ?? "#FDE047" }}
+                              style={{ backgroundColor: normalizeCategoryColor(category?.color) }}
                             >
                               {category?.name}
                             </span>
                           )}
                           {bookmarkCount > 0 && (
                             <span
-                              className="inline-flex items-center gap-0.5 border border-black bg-yellow-200 px-1 font-mono text-[8.5px] font-black uppercase text-black dark:border-zinc-100 dark:bg-yellow-400"
+                              className="inline-flex items-center gap-0.5 border border-black bg-[var(--accent)] px-1 font-mono text-[8.5px] font-black uppercase text-[var(--accent-ink)] dark:border-zinc-100"
                               title={`${bookmarkCount} bookmark${bookmarkCount === 1 ? "" : "s"}`}
                             >
-                              <BookmarkIcon className="h-2 w-2 text-red-600" />
+                              <BookmarkIcon className="h-2 w-2 text-[var(--accent-ink)]" />
                               <span>{bookmarkCount}</span>
                             </span>
                           )}
@@ -235,7 +236,7 @@ export function QueuePanel({
                         <div className="mt-0.5 flex items-center gap-1.5">
                           <div className="h-1.5 flex-1 border border-black bg-white dark:border-zinc-100 dark:bg-zinc-800">
                             <div
-                              className="h-full bg-red-600 transition-[width] duration-500"
+                              className="h-full bg-[var(--brand)] transition-[width] duration-500"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -255,7 +256,7 @@ export function QueuePanel({
                         disabled={v.watchedSeconds === 0 && !v.completed}
                         aria-label="Reset progress"
                         title="Reset progress"
-                        className="grid h-6 w-6 place-items-center rounded-full border-2 border-black bg-white text-black transition-all hover:bg-yellow-300 active:translate-x-px active:translate-y-px disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-yellow-300 dark:hover:text-black dark:disabled:hover:bg-zinc-950 dark:disabled:hover:text-zinc-100"
+                        className="grid h-6 w-6 place-items-center rounded-full border-2 border-black bg-white text-black transition-all hover:bg-[var(--brand)] hover:text-[var(--brand-ink)] active:translate-x-px active:translate-y-px disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-[var(--brand)] dark:hover:text-[var(--brand-ink)] dark:disabled:hover:bg-zinc-950 dark:disabled:hover:text-zinc-100"
                       >
                         <RotateCcw className="h-3 w-3" strokeWidth={3} />
                       </button>
@@ -265,7 +266,7 @@ export function QueuePanel({
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Watch on YouTube"
-                          className="border-2 border-black p-0.5 hover:bg-red-500 hover:text-white dark:border-zinc-100"
+                          className="border-2 border-black p-0.5 hover:bg-[var(--brand)] hover:text-[var(--brand-ink)] dark:border-zinc-100"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <ExternalLink className="h-3 w-3" />
@@ -278,7 +279,7 @@ export function QueuePanel({
                           }}
                           aria-label="Remove video"
                           title="Remove"
-                          className="border-2 border-black p-0.5 hover:bg-red-500 hover:text-white dark:border-zinc-100"
+                          className="border-2 border-black p-0.5 hover:bg-[var(--danger)] hover:text-white dark:border-zinc-100"
                         >
                           <Trash2 className="h-3 w-3" />
                         </button>

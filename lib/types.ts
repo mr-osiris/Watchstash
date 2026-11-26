@@ -1,8 +1,16 @@
-export type Category = {
-  id: string;
-  name: string;
-  removable: boolean;
-  color?: string; // hex bg color
+export type Video = {
+  id: string; // e.g. "dQw4w9WgXcQ-1732626000000"
+  videoId: string; // 11-char YouTube id
+  title: string;
+  author?: string;
+  thumbnail?: string;
+  categoryId: string;
+  durationSeconds: number;
+  watchedSeconds: number;
+  completed: boolean;
+  addedAt: number; // epoch ms
+  bookmarks?: Bookmark[]; // Part B Feature 1
+  lastWatchedAt?: number; // Part B Feature 2 (epoch ms)
 };
 
 export type Bookmark = {
@@ -12,19 +20,11 @@ export type Bookmark = {
   createdAt: number;
 };
 
-export type Video = {
+export type Category = {
   id: string;
-  videoId: string;
-  title: string;
-  author?: string;
-  thumbnail?: string;
-  categoryId: string;
-  durationSeconds: number;
-  watchedSeconds: number;
-  completed: boolean;
-  addedAt: number;
-  bookmarks?: Bookmark[];
-  lastWatchedAt?: number; // epoch ms
+  name: string;
+  removable: boolean;
+  color?: string; // CSS color string or var(--cat-*)
 };
 
 export type Layout = {
@@ -45,25 +45,18 @@ export type WatchstashState = {
   layout: Layout;
 };
 
-/** Neo-brutalist color palette for category backgrounds */
+/** Neo-brutalist semantic color tokens for category backgrounds */
 export const CATEGORY_COLORS = [
-  "#FDE047", // yellow
-  "#86EFAC", // green
-  "#67E8F9", // cyan
-  "#F9A8D4", // pink
-  "#FCA5A5", // red-light
-  "#C4B5FD", // violet
-  "#FED7AA", // orange
-  "#6EE7B7", // emerald
-  "#BAE6FD", // sky
-  "#A7F3D0", // teal
-  "#DDD6FE", // purple
-  "#FBB6CE", // rose
+  "var(--cat-1)", // blue
+  "var(--cat-2)", // sage
+  "var(--cat-3)", // peach
+  "var(--cat-4)", // lilac
+  "var(--cat-5)", // rose
 ];
 
 export const DEFAULT_CATEGORIES: Category[] = [
-  { id: "podcast", name: "Podcast", removable: false, color: "#67E8F9" },
-  { id: "tutorial", name: "Tutorial", removable: false, color: "#86EFAC" },
-  { id: "music", name: "Music", removable: false, color: "#F9A8D4" },
-  { id: "study", name: "Study", removable: false, color: "#FDE047" },
+  { id: "podcast", name: "Podcast", removable: false, color: "var(--cat-1)" },
+  { id: "tutorial", name: "Tutorial", removable: false, color: "var(--cat-2)" },
+  { id: "music", name: "Music", removable: false, color: "var(--cat-3)" },
+  { id: "study", name: "Study", removable: false, color: "var(--cat-4)" },
 ];

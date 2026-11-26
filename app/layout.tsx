@@ -40,7 +40,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-stone-100 text-black dark:bg-zinc-950 dark:text-zinc-100"
+        className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)]"
       >
         <Providers>{children}</Providers>
       </body>

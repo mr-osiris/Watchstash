@@ -43,7 +43,7 @@ export function AddCategoryModal({ open, onClose, onSubmit }: Props) {
         showCloseButton={false}
         className="w-[calc(100%-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-hidden border-2 border-black bg-white p-0 sm:max-w-sm brutal-shadow dark:border-zinc-100 dark:bg-zinc-900"
       >
-        <DialogHeader className="border-b-2 border-black bg-yellow-300 px-4 py-2 dark:border-zinc-100 dark:text-black">
+        <DialogHeader className="border-b-2 border-black bg-[var(--brand)] px-4 py-2 text-[var(--brand-ink)] dark:border-zinc-100">
           <div className="flex items-center justify-between gap-2">
             <DialogTitle className="text-base font-black uppercase tracking-tight">
               New Category
@@ -83,7 +83,7 @@ export function AddCategoryModal({ open, onClose, onSubmit }: Props) {
             <button
               type="submit"
               disabled={!name.trim()}
-              className="flex h-10 flex-1 items-center justify-center gap-1.5 border-2 border-black bg-yellow-300 text-xs font-black uppercase tracking-tight text-black brutal-shadow-sm hover:bg-yellow-400 active:translate-x-px active:translate-y-px active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-100"
+              className="flex h-10 flex-1 items-center justify-center gap-1.5 border-2 border-black bg-[var(--accent)] text-xs font-black uppercase tracking-tight text-[var(--accent-ink)] brutal-shadow-sm hover:brightness-105 active:translate-x-px active:translate-y-px active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-100"
             >
               <Plus className="h-4 w-4" strokeWidth={3} />
               Add

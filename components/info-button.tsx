@@ -76,7 +76,7 @@ export function InfoButton() {
           showCloseButton={false}
           className="w-[calc(100%-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-hidden border-2 border-black bg-white p-0 sm:max-w-sm brutal-shadow dark:border-zinc-100 dark:bg-zinc-900"
         >
-          <DialogHeader className="border-b-2 border-black bg-yellow-300 px-4 py-3 dark:border-zinc-100 dark:text-black">
+          <DialogHeader className="border-b-2 border-black bg-[var(--brand)] px-4 py-3 text-[var(--brand-ink)] dark:border-zinc-100">
             <div className="flex items-center justify-between gap-2">
               <DialogTitle className="text-base font-black uppercase tracking-tight">
                 Info
@@ -94,23 +94,23 @@ export function InfoButton() {
 
           <div className="flex max-h-[70dvh] flex-col gap-4 overflow-y-auto px-4 py-4">
             <div className="flex flex-col gap-3 text-center text-sm font-bold uppercase tracking-tight">
-              <p>made by (for) kabir khanuja lol</p>
+              <p>made by (for) Prathamesh Bhutkar</p>
               <p className="flex flex-col items-center gap-1.5">
                 <span className="text-xs opacity-70">to contribute</span>
                 <a
-                  href="https://github.com/YOUR_USERNAME/watchstash"
+                  href="https://github.com/mr-osiris/Watchstash"
                   target="_blank"
                   rel="noreferrer"
-                  className="block max-w-full break-all border-b-2 border-black px-1 text-xs hover:bg-yellow-300 dark:border-zinc-100 dark:hover:text-black"
+                  className="block max-w-full break-all border-b-2 border-black px-1 text-xs hover:bg-[var(--paper)] dark:border-zinc-100 dark:hover:text-black"
                 >
-                  github.com/YOUR_USERNAME/watchstash
+                  Github.com/mr-osiris/Watchstash
                 </a>
               </p>
             </div>
 
             <div className="border-t-2 border-black dark:border-zinc-100" />
 
-            <Section title={<>What is <Brand />?</>}>
+            <Section title={<>What is <Brand on="paper" />?</>}>
               <p>
                 A distraction free space to watch and manage your YouTube
                 videos cause we don't recommend, we arrange. It's just you and your pretty list.

@@ -993,7 +993,7 @@ export default function Home() {
     activeVideo && !activeVideo.completed ? activeVideo.watchedSeconds : 0;
 
   if (!hydrated) {
-    return <div className="h-dvh w-full bg-stone-100 dark:bg-zinc-950" />;
+    return <div className="h-dvh w-full bg-[var(--paper)]" />;
   }
 
   if (dataSaver) {
@@ -1130,7 +1130,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-stone-100 text-black dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="flex h-dvh w-full overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
       {/* Left: Categories — resizable */}
       <div
         className="hidden shrink-0 sm:block"
@@ -1178,7 +1178,7 @@ export default function Home() {
 
           {activeVideo && (
             <>
-              <div className="mx-2 flex items-start justify-between gap-2 border-2 border-black bg-white p-2 dark:border-zinc-100 dark:bg-zinc-900">
+              <div className="mx-2 flex items-start justify-between gap-2 border-2 border-black bg-[var(--surface)] p-2 dark:border-zinc-100">
                 <div className="min-w-0 flex-1">
                   <h2 className="text-sm font-black leading-tight uppercase">
                     {activeVideo.title}
@@ -1193,7 +1193,7 @@ export default function Home() {
                   href={canonicalUrl(activeVideo.videoId)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 border-2 border-black px-2 py-1 text-xs font-bold uppercase transition-colors hover:bg-red-500 hover:text-white dark:border-zinc-100 dark:hover:border-red-500"
+                  className="inline-flex shrink-0 items-center gap-1 border-2 border-black px-2 py-1 text-xs font-bold uppercase transition-colors hover:bg-[var(--brand)] hover:text-[var(--brand-ink)] dark:border-zinc-100 dark:hover:border-[var(--brand)]"
                 >
                   <ExternalLink className="h-3 w-3" />
                   YouTube

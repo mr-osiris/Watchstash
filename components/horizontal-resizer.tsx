@@ -58,7 +58,7 @@ export function HorizontalResizer({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      className="group relative z-10 h-1 shrink-0 cursor-row-resize bg-black transition-colors hover:bg-red-500 dark:bg-zinc-100"
+      className="group relative z-10 h-1 shrink-0 cursor-row-resize bg-black transition-colors hover:bg-[var(--accent)] dark:bg-zinc-100"
     >
       {/* Hit area expander */}
       <div className="absolute inset-x-0 -top-1.5 -bottom-1.5" aria-hidden />

@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2, X } from "lucide-react";
+import { normalizeCategoryColor } from "@/lib/colors";
 import {
   Dialog,
   DialogContent,
@@ -43,7 +44,7 @@ export function CategoryPickerModal({
         showCloseButton={false}
         className="border-2 border-black bg-white p-0 sm:max-w-lg brutal-shadow dark:border-zinc-100 dark:bg-zinc-900"
       >
-        <DialogHeader className="border-b-2 border-black bg-yellow-300 px-4 py-2 dark:border-zinc-100 dark:text-black">
+        <DialogHeader className="border-b-2 border-black bg-[var(--brand)] px-4 py-2 text-[var(--brand-ink)] dark:border-zinc-100">
           <DialogTitle className="text-base font-black uppercase tracking-tight">
             Pick a folder
           </DialogTitle>
@@ -83,7 +84,7 @@ export function CategoryPickerModal({
 
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {categories.map((c) => {
-                  const color = c.color ?? CATEGORY_COLORS[0];
+                  const color = normalizeCategoryColor(c.color ?? CATEGORY_COLORS[0]);
                   return (
                     <button
                       key={c.id}

@@ -36,7 +36,7 @@ export function PomodoroWidget() {
       <div
         className={`flex w-full flex-col items-center gap-2 border-2 px-4 py-3 transition-colors ${
           isDone
-            ? "border-red-500 bg-red-50 dark:bg-red-950/40"
+            ? "border-[var(--danger)] bg-[var(--danger)]/10"
             : "border-black bg-white dark:border-zinc-100 dark:bg-zinc-950"
         }`}
       >
@@ -79,7 +79,7 @@ export function PomodoroWidget() {
           <button
             type="button"
             onClick={dismissDone}
-            className="flex items-center gap-1.5 border-2 border-black bg-yellow-300 px-3 py-1.5 text-xs font-black uppercase brutal-shadow-sm hover:bg-yellow-400 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100 dark:text-black"
+            className="flex items-center gap-1.5 border-2 border-black bg-[var(--accent)] px-3 py-1.5 text-xs font-black uppercase text-[var(--accent-ink)] brutal-shadow-sm hover:brightness-105 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
           >
             Dismiss
           </button>
@@ -87,7 +87,7 @@ export function PomodoroWidget() {
           <button
             type="button"
             onClick={stop}
-            className="flex items-center gap-1.5 border-2 border-black bg-red-500 px-3 py-1.5 text-xs font-black uppercase text-white brutal-shadow-sm hover:bg-red-600 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
+            className="flex items-center gap-1.5 border-2 border-black bg-[var(--danger)] px-3 py-1.5 text-xs font-black uppercase text-white brutal-shadow-sm hover:brightness-90 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
           >
             <Pause className="h-3.5 w-3.5" strokeWidth={3} />
             Stop
@@ -96,7 +96,7 @@ export function PomodoroWidget() {
           <button
             type="button"
             onClick={start}
-            className="flex items-center gap-1.5 border-2 border-black bg-yellow-300 px-3 py-1.5 text-xs font-black uppercase text-black brutal-shadow-sm hover:bg-yellow-400 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
+            className="flex items-center gap-1.5 border-2 border-black bg-[var(--accent)] px-3 py-1.5 text-xs font-black uppercase text-[var(--accent-ink)] brutal-shadow-sm hover:brightness-105 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
           >
             <Play className="h-3.5 w-3.5" strokeWidth={3} />
             Start

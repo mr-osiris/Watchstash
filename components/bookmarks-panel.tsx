@@ -184,7 +184,7 @@ export function BookmarksPanel({
           onClick={startAdd}
           title="Add Bookmark at current time (B)"
           aria-label="Add Bookmark (B)"
-          className="flex items-center justify-center gap-1.5 border-2 border-black bg-yellow-300 px-3 py-1.5 text-xs font-black uppercase tracking-tight text-black brutal-shadow-sm transition-transform hover:bg-yellow-400 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100 dark:bg-yellow-400 dark:text-black"
+          className="flex items-center justify-center gap-1.5 border-2 border-black bg-[var(--accent)] px-3 py-1.5 text-xs font-black uppercase tracking-tight text-[var(--accent-ink)] brutal-shadow-sm transition-transform hover:brightness-105 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100 dark:bg-[var(--accent)] dark:text-[var(--accent-ink)]"
         >
           <Plus className="h-3.5 w-3.5" strokeWidth={3} />
           <span>Add Bookmark</span>
@@ -193,7 +193,7 @@ export function BookmarksPanel({
       ) : (
         <div className="border-2 border-black bg-white p-2 brutal-shadow-sm dark:border-zinc-100 dark:bg-zinc-900">
           <div className="mb-1 flex items-center justify-between">
-            <span className="font-mono text-xs font-black text-red-600">
+            <span className="font-mono text-xs font-black text-[var(--brand-text)]">
               @ {formatBookmarkTimestamp(capturedSeconds ?? 0)}
             </span>
             <span className="font-mono text-[10px] font-bold opacity-60">
@@ -271,7 +271,7 @@ export function BookmarksPanel({
                   className="border-2 border-black bg-white p-2 brutal-shadow-sm dark:border-zinc-100 dark:bg-zinc-900"
                 >
                   <div className="mb-1 flex items-center justify-between">
-                    <span className="font-mono text-xs font-black text-red-600">
+                    <span className="font-mono text-xs font-black text-[var(--brand-text)]">
                       @ {formatBookmarkTimestamp(clamped)}
                     </span>
                     <span className="font-mono text-[10px] font-bold opacity-60">
@@ -322,7 +322,7 @@ export function BookmarksPanel({
                 key={b.id}
                 className={`group flex items-start justify-between gap-1.5 border-2 border-black p-1.5 transition-colors ${
                   isHighlight
-                    ? "bg-yellow-300 brutal-shadow-sm dark:border-zinc-100 dark:bg-yellow-400 dark:text-black"
+                    ? "bg-[var(--accent)]/25 border-l-4 border-l-[var(--accent)] brutal-shadow-sm text-[var(--ink)] dark:border-zinc-100 dark:text-zinc-100"
                     : "bg-white hover:bg-stone-100 dark:border-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800"
                 }`}
               >
@@ -336,8 +336,8 @@ export function BookmarksPanel({
                   <span
                     className={`shrink-0 border-2 border-black px-1.5 py-0.5 font-mono text-[11px] font-black ${
                       isHighlight
-                        ? "bg-black text-white dark:bg-black dark:text-white"
-                        : "bg-red-600 text-white"
+                        ? "bg-[var(--brand)] text-[var(--brand-ink)] dark:border-zinc-100"
+                        : "bg-[var(--brand)]/15 text-[var(--brand-text)] dark:border-zinc-100"
                     }`}
                   >
                     {formatBookmarkTimestamp(clamped)}
@@ -363,7 +363,7 @@ export function BookmarksPanel({
                     onClick={() => handleDelete(b)}
                     aria-label="Delete bookmark"
                     title="Delete"
-                    className="grid h-6 w-6 place-items-center border border-black bg-white text-red-600 hover:bg-red-100 dark:border-zinc-100 dark:bg-zinc-950 dark:hover:bg-red-950"
+                    className="grid h-6 w-6 place-items-center border border-black bg-white text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white dark:border-zinc-100 dark:bg-zinc-950 dark:hover:bg-[var(--danger)] dark:hover:text-white"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>

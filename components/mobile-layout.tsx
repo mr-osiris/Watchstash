@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ExternalLink, Layers, Pencil, Plus, Trash2 } from "lucide-react";
+import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
+import { Logo } from "@/components/logo";
+import { normalizeCategoryColor } from "@/lib/colors";
 import { AddVideoBar } from "@/components/add-video-bar";
 import {
   YouTubePlayer,
@@ -106,11 +108,11 @@ export function MobileLayout(props: Props) {
   }
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-stone-100 text-black dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
       {/* URL bar with brand */}
-      <div className="flex shrink-0 items-center gap-2 border-b-2 border-black bg-yellow-300 p-2 dark:border-zinc-100 dark:text-black">
-        <div className="grid h-10 w-10 shrink-0 place-items-center border-2 border-black bg-white dark:border-zinc-100 dark:bg-zinc-900 dark:text-zinc-100">
-          <Layers className="h-5 w-5 text-red-600" strokeWidth={2.5} />
+      <div className="flex shrink-0 items-center gap-2 border-b-2 border-black bg-[var(--brand)] p-2 text-[var(--brand-ink)] dark:border-zinc-100">
+        <div className="grid h-10 w-10 shrink-0 place-items-center border-2 border-black bg-[var(--surface)] dark:border-zinc-100">
+          <Logo size={24} />
         </div>
         <div className="min-w-0 flex-1">
           <AddVideoBar
@@ -154,7 +156,7 @@ export function MobileLayout(props: Props) {
             href={canonicalUrl(props.activeVideo.videoId)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 border-2 border-black px-2 py-1 text-[10px] font-bold uppercase hover:bg-red-500 hover:text-white dark:border-zinc-100"
+            className="inline-flex shrink-0 items-center gap-1 border-2 border-black px-2 py-1 text-[10px] font-bold uppercase hover:bg-[var(--brand)] hover:text-[var(--brand-ink)] dark:border-zinc-100"
           >
             <ExternalLink className="h-3 w-3" />
             YouTube
@@ -215,7 +217,7 @@ export function MobileLayout(props: Props) {
             type="button"
             onClick={() => setAddCategoryOpen(true)}
             aria-label="Add category"
-            className="grid h-7 w-7 shrink-0 place-items-center border-2 border-black bg-yellow-300 text-black hover:bg-yellow-400 active:translate-x-px active:translate-y-px dark:border-zinc-100"
+            className="grid h-7 w-7 shrink-0 place-items-center border-2 border-black bg-[var(--accent)] text-[var(--accent-ink)] hover:brightness-105 active:translate-x-px active:translate-y-px dark:border-zinc-100"
           >
             <Plus className="h-4 w-4" strokeWidth={3} />
           </button>
@@ -313,22 +315,31 @@ function CatTab({
   editing?: boolean;
   color?: string;
 }) {
-  const bg = color ?? "#FFFFFF";
+  const isAll = id === "__all__";
+  const bg = isAll
+    ? active
+      ? "var(--brand)"
+      : "var(--surface)"
+    : normalizeCategoryColor(color);
+  const fg = isAll && active ? "var(--brand-ink)" : "var(--ink)";
+
   return (
     <div
       className={`flex items-center border-2 border-black transition-colors ${
         active
           ? "brutal-shadow-sm dark:border-zinc-100"
-          : "hover:bg-stone-100 dark:border-zinc-100 dark:hover:bg-zinc-800"
+          : "hover:brightness-95 dark:border-zinc-100"
       }`}
       style={{
-        backgroundColor: active ? bg : undefined,
+        backgroundColor: bg,
+        color: fg,
       }}
     >
       <button
         type="button"
         onClick={() => onSelect(id)}
-        className="flex items-center gap-1 px-2 py-1 text-xs font-bold uppercase tracking-tight text-black dark:text-zinc-100"
+        className="flex items-center gap-1 px-2 py-1 text-xs font-bold uppercase tracking-tight"
+        style={{ color: active ? fg : "inherit" }}
       >
         <span>{name}</span>
         <span className="font-mono text-[10px] opacity-70">

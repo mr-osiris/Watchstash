@@ -10,6 +10,23 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-text: var(--brand-text);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-danger: var(--danger);
+
+  --color-cat-1: var(--cat-1);
+  --color-cat-2: var(--cat-2);
+  --color-cat-3: var(--cat-3);
+  --color-cat-4: var(--cat-4);
+  --color-cat-5: var(--cat-5);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -28,7 +45,6 @@
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -46,77 +62,108 @@
   --radius-2xl: 0px;
   --radius-3xl: 0px;
   --radius-4xl: 0px;
-  --shadow-brutal: 4px 4px 0 0 #000;
-  --shadow-brutal-sm: 2px 2px 0 0 #000;
+  --shadow-brutal: var(--shadow-brutal);
+  --shadow-brutal-sm: var(--shadow-brutal-sm);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* Semantic Brand Tokens: Cobalt & Tangerine (Light) */
+  --brand: #2F4BFF;
+  --brand-ink: #FFFFFF;
+  --brand-text: #2F4BFF;
+  --accent: #FF9F45;
+  --accent-ink: #0C1233;
+  --ink: #0C1233;
+  --paper: #F7F3EC;
+  --surface: #FFFFFF;
+  --danger: #CE281B;
+
+  /* Category pastels (lightness ~90%) */
+  --cat-1: #CFE0FF;
+  --cat-2: #D5EFD2;
+  --cat-3: #FFDCC2;
+  --cat-4: #E3D9FF;
+  --cat-5: #F9D6E5;
+
+  --shadow-brutal: 4px 4px 0 0 var(--ink);
+  --shadow-brutal-sm: 2px 2px 0 0 var(--ink);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper);
+  --muted-foreground: oklch(0.5 0 0);
+  --destructive: var(--danger);
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--brand);
   --radius: 0;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-ink);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-ink);
+  --sidebar-border: var(--ink);
+  --sidebar-ring: var(--brand);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Semantic Brand Tokens: Cobalt & Tangerine (Dark) */
+  --brand: #3B57FF;
+  --brand-ink: #FFFFFF;
+  --brand-text: #8FA2FF;
+  --accent: #FFA85C;
+  --accent-ink: #0A0F26;
+  --ink: #EDEFFF;
+  --paper: #0A0F26;
+  --surface: #131B3D;
+  --danger: #DC2626;
+
+  /* Category pastels (dark lightness ~26%) */
+  --cat-1: #243468;
+  --cat-2: #26402F;
+  --cat-3: #5A3A2A;
+  --cat-4: #3B2F66;
+  --cat-5: #5A2F46;
+
+  /* Ink-tinted offset shadow for laser-cut contrast on dark paper */
+  --shadow-brutal: 4px 4px 0 0 rgba(237, 239, 255, 0.9);
+  --shadow-brutal-sm: 2px 2px 0 0 rgba(237, 239, 255, 0.9);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: oklch(0.7 0 0);
+  --destructive: var(--danger);
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--brand);
+
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-ink);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-ink);
+  --sidebar-border: var(--ink);
+  --sidebar-ring: var(--brand);
 }
 
 @layer base {
@@ -125,10 +172,11 @@
   }
   html {
     @apply font-sans;
-    font-size: 112.5%; /* zoom-in: everything ~12% bigger by default */
+    font-size: 112.5%;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-weight: 500;
   }
@@ -139,26 +187,26 @@
 }
 
 .brutal-shadow {
-  box-shadow: 4px 4px 0 0 #000;
+  box-shadow: var(--shadow-brutal);
 }
 .brutal-shadow-sm {
-  box-shadow: 2px 2px 0 0 #000;
+  box-shadow: var(--shadow-brutal-sm);
 }
 .dark .brutal-shadow {
-  box-shadow: 4px 4px 0 0 rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-brutal);
 }
 .dark .brutal-shadow-sm {
-  box-shadow: 2px 2px 0 0 rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-brutal-sm);
 }
 
-/* Diagonal hatch overlay (applied via backgroundImage) */
+/* Diagonal hatch overlay */
 .hatch {
   background-image: repeating-linear-gradient(
     -45deg,
     transparent 0px,
     transparent 5px,
-    rgba(0,0,0,0.09) 5px,
-    rgba(0,0,0,0.09) 6px
+    rgba(12, 18, 51, 0.08) 5px,
+    rgba(12, 18, 51, 0.08) 6px
   );
 }
 .dark .hatch {
@@ -166,19 +214,19 @@
     -45deg,
     transparent 0px,
     transparent 5px,
-    rgba(255,255,255,0.13) 5px,
-    rgba(255,255,255,0.13) 6px
+    rgba(237, 239, 255, 0.12) 5px,
+    rgba(237, 239, 255, 0.12) 6px
   );
 }
 
-/* Subtle dotted background — applied to empty surfaces */
+/* Subtle dotted background — dots derive from --ink at low opacity */
 .dotted-bg {
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.15) 1px, transparent 1.2px);
+  background-image: radial-gradient(circle, rgba(12, 18, 51, 0.12) 1px, transparent 1.2px);
   background-size: 16px 16px;
   background-position: 0 0;
 }
 .dark .dotted-bg {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, transparent 1.2px);
+  background-image: radial-gradient(circle, rgba(237, 239, 255, 0.12) 1px, transparent 1.2px);
 }
 
 /* Splash screen animation — 0.5s fade in, 1s hold, 0.5s fade out */
@@ -210,11 +258,11 @@
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
-  background: #ffffff;
-  color: #000000;
-  border: 2px solid #000000;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--ink);
   border-radius: 0;
-  box-shadow: 4px 4px 0 0 #000000;
+  box-shadow: var(--shadow-brutal);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -222,10 +270,10 @@
   pointer-events: auto;
 }
 .dark .brutal-toast {
-  background: #0a0a0a;
-  color: #fafafa;
-  border-color: #fafafa;
-  box-shadow: 4px 4px 0 0 #fafafa;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-brutal);
 }
 
 .brutal-toast-title {
@@ -251,34 +299,36 @@
   width: 22px;
   height: 22px;
   margin-top: 1px;
-  border: 2px solid #000000;
-  background: #ffffff;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
 }
 .dark .brutal-toast-icon {
-  border-color: #fafafa;
-  background: #0a0a0a;
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
 }
 
-/* Variant accents — recolor only the icon tile, keep card neutral */
+/* Variant accents — recolor only the icon tile */
 .brutal-toast-success .brutal-toast-icon {
-  background: #4ade80; /* green-400 */
-  color: #000000;
+  background: #4ade80;
+  color: #0c1233;
 }
 .brutal-toast-error .brutal-toast-icon {
-  background: #ef4444; /* red-500 */
+  background: var(--danger);
   color: #ffffff;
 }
 .brutal-toast-warning .brutal-toast-icon {
-  background: #facc15; /* yellow-400 */
-  color: #000000;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .brutal-toast-info .brutal-toast-icon {
-  background: #60a5fa; /* blue-400 */
-  color: #000000;
+  background: var(--brand);
+  color: var(--brand-ink);
 }
 .brutal-toast-loading .brutal-toast-icon {
-  background: #facc15;
-  color: #000000;
+  background: var(--brand);
+  color: var(--brand-ink);
 }
 
 /* Action / cancel buttons inside toasts */
@@ -290,26 +340,26 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  border: 2px solid #000000;
+  border: 2px solid var(--ink);
   border-radius: 0;
-  background: #facc15;
-  color: #000000;
+  background: var(--brand);
+  color: var(--brand-ink);
   cursor: pointer;
 }
 .brutal-toast-cancel {
-  background: #ffffff;
+  background: var(--surface);
+  color: var(--ink);
 }
 .dark .brutal-toast-action,
 .dark .brutal-toast-cancel {
-  border-color: #fafafa;
+  border-color: var(--ink);
 }
 .dark .brutal-toast-cancel {
-  background: #0a0a0a;
-  color: #fafafa;
+  background: var(--surface);
+  color: var(--ink);
 }
 
-/* Force bottom-right toast position on mobile (sonner's mobile defaults
- * stretch toasts edge-to-edge which made them appear bottom-left). */
+/* Force bottom-right toast position on mobile */
 @media (max-width: 600px) {
   [data-sonner-toaster][data-y-position="bottom"][data-x-position="right"] {
     --width: min(340px, calc(100vw - 32px));

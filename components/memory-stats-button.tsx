@@ -143,9 +143,9 @@ export function MemoryStatsButton() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
           showCloseButton={false}
-          className="flex max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-none border-[3px] border-black bg-white p-0 shadow-[5px_5px_0_0_#000] sm:max-w-md dark:border-zinc-100 dark:bg-zinc-900 dark:shadow-[5px_5px_0_0_rgba(255,255,255,0.9)]"
+          className="flex max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-none border-[3px] border-black bg-white p-0 shadow-[5px_5px_0_0_#000] sm:max-w-md dark:border-zinc-100 dark:bg-zinc-900 dark:shadow-[5px_5px_0_0_rgba(237,239,255,0.9)]"
         >
-          <DialogHeader className="shrink-0 border-b-[3px] border-black bg-yellow-300 px-4 py-2 dark:border-zinc-100 dark:text-black">
+          <DialogHeader className="shrink-0 border-b-[3px] border-black bg-[var(--brand)] px-4 py-2 text-[var(--brand-ink)] dark:border-zinc-100">
             <div className="flex items-center justify-between gap-2">
               <DialogTitle className="text-base font-black uppercase tracking-tight">
                 Memory Usage
@@ -160,7 +160,7 @@ export function MemoryStatsButton() {
               </button>
             </div>
             <DialogDescription className="text-[11px] font-bold uppercase opacity-80">
-              Local storage used by <Brand />.
+              Local storage used by <Brand on="paper" />.
             </DialogDescription>
           </DialogHeader>
 
@@ -183,7 +183,7 @@ export function MemoryStatsButton() {
                   </div>
                   <div className="mt-1.5 h-4 w-full border-2 border-black bg-stone-100 dark:border-zinc-100 dark:bg-zinc-950">
                     <div
-                      className="h-full bg-yellow-300 transition-all"
+                      className="h-full bg-[var(--brand)] transition-all"
                       style={{ width: `${usedPct}%` }}
                     />
                   </div>
@@ -249,7 +249,7 @@ export function MemoryStatsButton() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-center border-2 border-black bg-yellow-300 px-3 py-2.5 text-xs font-black uppercase tracking-tight text-black brutal-shadow-sm hover:bg-yellow-400 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
+              className="flex w-full items-center justify-center border-2 border-black bg-[var(--accent)] px-3 py-2.5 text-xs font-black uppercase tracking-tight text-[var(--accent-ink)] brutal-shadow-sm hover:brightness-105 active:translate-x-px active:translate-y-px active:shadow-none dark:border-zinc-100"
             >
               Close
             </button>

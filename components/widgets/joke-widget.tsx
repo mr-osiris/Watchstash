@@ -43,14 +43,14 @@ export function JokeWidget() {
 
   return (
     <div className="flex flex-col items-stretch gap-3">
-      <div className="relative min-h-[80px] border-2 border-black bg-yellow-300 px-4 py-3 brutal-shadow-sm dark:border-zinc-100 dark:text-black">
+      <div className="relative min-h-[80px] border-2 border-black bg-[var(--surface)] px-4 py-3 text-[var(--ink)] brutal-shadow-sm dark:border-zinc-100">
         {loading ? (
           <div className="flex items-center justify-center gap-2 py-4 text-xs font-black uppercase">
             <Loader2 className="h-4 w-4 animate-spin" />
             Looking for a joke…
           </div>
         ) : error ? (
-          <p className="text-center text-xs font-bold uppercase text-red-700">
+          <p className="text-center text-xs font-bold uppercase text-[var(--danger)]">
             Couldn&apos;t fetch a joke. Try again?
           </p>
         ) : (

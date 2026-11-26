@@ -95,7 +95,7 @@ export function TodoWidget() {
           type="submit"
           aria-label="Add task"
           disabled={!input.trim()}
-          className="grid h-9 w-9 shrink-0 place-items-center border-2 border-black bg-yellow-300 hover:bg-yellow-400 active:translate-x-px active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-100 dark:text-black"
+          className="grid h-9 w-9 shrink-0 place-items-center border-2 border-black bg-[var(--accent)] text-[var(--accent-ink)] hover:brightness-105 active:translate-x-px active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-100"
         >
           <Plus className="h-4 w-4" strokeWidth={3} />
         </button>
@@ -131,7 +131,7 @@ export function TodoWidget() {
                 type="button"
                 onClick={() => remove(t.id)}
                 aria-label="Delete task"
-                className="border-2 border-black p-0.5 hover:bg-red-500 hover:text-white dark:border-zinc-100"
+                className="border-2 border-black p-0.5 hover:bg-[var(--danger)] hover:text-white dark:border-zinc-100"
               >
                 <Trash2 className="h-3 w-3" strokeWidth={3} />
               </button>

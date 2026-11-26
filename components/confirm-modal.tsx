@@ -84,7 +84,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
           className="w-[calc(100%-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-hidden border-[3px] border-black bg-white p-0 sm:max-w-md dark:border-zinc-100 dark:bg-zinc-900"
           style={{ boxShadow: "5px 5px 0 0 #000", borderRadius: 0 }}
         >
-          <DialogHeader className="border-b-[3px] border-black bg-yellow-300 px-4 py-2 dark:border-zinc-100 dark:text-black">
+          <DialogHeader className="border-b-[3px] border-black bg-[var(--brand)] px-4 py-2 text-[var(--brand-ink)] dark:border-zinc-100">
             <div className="flex items-center justify-between gap-2">
               <DialogTitle className="text-base font-black uppercase tracking-tight">
                 {title}

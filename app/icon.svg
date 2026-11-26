@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect x="1" y="1" width="30" height="30" fill="#FACC15" stroke="#000" stroke-width="2"/>
-  <g transform="translate(4 4) scale(1)" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
-    <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
-    <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
-  </g>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #FFA85C; stroke: #EDEFFF; }
+      .triangle { fill: #3B57FF; stroke: #EDEFFF; }
+      .tray { stroke: #EDEFFF; }
+    }
+    @media (prefers-color-scheme: light) {
+      .tile { fill: #FF9F45; stroke: #0C1233; }
+      .triangle { fill: #2F4BFF; stroke: #0C1233; }
+      .tray { stroke: #0C1233; }
+    }
+  </style>
+  <rect class="tile" x="1.5" y="1.5" width="29" height="29" fill="#FF9F45" stroke="#0C1233" stroke-width="2.5"/>
+  <path class="triangle" d="M11 6.5 L22 12 L11 17.5 Z" fill="#2F4BFF" stroke="#0C1233" stroke-width="2" stroke-linejoin="round"/>
+  <path class="tray" d="M6 22.5 H26 M9 26.5 H23" stroke="#0C1233" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

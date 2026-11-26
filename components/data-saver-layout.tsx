@@ -57,7 +57,7 @@ export function DataSaverLayout(props: Props) {
 
   return (
     <div
-      className="flex h-dvh w-full flex-col overflow-hidden bg-white text-black dark:bg-black dark:text-zinc-100"
+      className="flex h-dvh w-full flex-col overflow-hidden bg-[var(--surface)] text-[var(--ink)]"
       style={{ fontFamily: "system-ui, sans-serif", fontWeight: 400 }}
     >
       <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-zinc-300 p-2 text-sm dark:border-zinc-700">
@@ -167,7 +167,7 @@ export function DataSaverLayout(props: Props) {
                           href={`${canonicalUrl(props.activeVideo!.videoId)}&t=${bm.seconds}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono font-bold text-red-600 underline dark:text-red-400"
+                          className="font-mono font-bold text-[var(--brand-text)] underline"
                         >
                           {formatDuration(bm.seconds)}
                         </a>
