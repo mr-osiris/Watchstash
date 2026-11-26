@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --shadow-brutal: 4px 4px 0 0 #000;
+  --shadow-brutal-sm: 2px 2px 0 0 #000;
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 112.5%; /* zoom-in: everything ~12% bigger by default */
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+}
+
+.brutal-shadow {
+  box-shadow: 4px 4px 0 0 #000;
+}
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0 0 #000;
+}
+.dark .brutal-shadow {
+  box-shadow: 4px 4px 0 0 rgba(255,255,255,0.9);
+}
+.dark .brutal-shadow-sm {
+  box-shadow: 2px 2px 0 0 rgba(255,255,255,0.9);
+}
+
+/* Diagonal hatch overlay (applied via backgroundImage) */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 5px,
+    rgba(0,0,0,0.09) 5px,
+    rgba(0,0,0,0.09) 6px
+  );
+}
+.dark .hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 5px,
+    rgba(255,255,255,0.13) 5px,
+    rgba(255,255,255,0.13) 6px
+  );
+}
+
+/* Subtle dotted background — applied to empty surfaces */
+.dotted-bg {
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.15) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  background-position: 0 0;
+}
+.dark .dotted-bg {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, transparent 1.2px);
+}
+
+/* Splash screen animation — 0.5s fade in, 1s hold, 0.5s fade out */
+@keyframes watchstash-splash-fade {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes watchstash-splash-pop {
+  0% { transform: scale(0.92); }
+  30% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes widget-slide-up {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ================================================
+ * Neo-brutalist Sonner toasts
+ * Applied via toastOptions.classNames in sonner.tsx
+ * ================================================ */
+.brutal-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 0 #000000;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  pointer-events: auto;
+}
+.dark .brutal-toast {
+  background: #0a0a0a;
+  color: #fafafa;
+  border-color: #fafafa;
+  box-shadow: 4px 4px 0 0 #fafafa;
+}
+
+.brutal-toast-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+.brutal-toast-desc {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+  word-break: break-word;
+}
+.brutal-toast-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 2px solid #000000;
+  background: #ffffff;
+}
+.dark .brutal-toast-icon {
+  border-color: #fafafa;
+  background: #0a0a0a;
+}
+
+/* Variant accents — recolor only the icon tile, keep card neutral */
+.brutal-toast-success .brutal-toast-icon {
+  background: #4ade80; /* green-400 */
+  color: #000000;
+}
+.brutal-toast-error .brutal-toast-icon {
+  background: #ef4444; /* red-500 */
+  color: #ffffff;
+}
+.brutal-toast-warning .brutal-toast-icon {
+  background: #facc15; /* yellow-400 */
+  color: #000000;
+}
+.brutal-toast-info .brutal-toast-icon {
+  background: #60a5fa; /* blue-400 */
+  color: #000000;
+}
+.brutal-toast-loading .brutal-toast-icon {
+  background: #facc15;
+  color: #000000;
+}
+
+/* Action / cancel buttons inside toasts */
+.brutal-toast-action,
+.brutal-toast-cancel {
+  margin-left: 8px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: #facc15;
+  color: #000000;
+  cursor: pointer;
+}
+.brutal-toast-cancel {
+  background: #ffffff;
+}
+.dark .brutal-toast-action,
+.dark .brutal-toast-cancel {
+  border-color: #fafafa;
+}
+.dark .brutal-toast-cancel {
+  background: #0a0a0a;
+  color: #fafafa;
+}
+
+/* Force bottom-right toast position on mobile (sonner's mobile defaults
+ * stretch toasts edge-to-edge which made them appear bottom-left). */
+@media (max-width: 600px) {
+  [data-sonner-toaster][data-y-position="bottom"][data-x-position="right"] {
+    --width: min(340px, calc(100vw - 32px));
+    width: min(340px, calc(100vw - 32px)) !important;
+    max-width: min(340px, calc(100vw - 32px)) !important;
+    right: 16px !important;
+    left: auto !important;
+    bottom: 16px !important;
+  }
+  [data-sonner-toaster][data-y-position="bottom"][data-x-position="right"]
+    [data-sonner-toast] {
+    width: 100% !important;
+    left: auto !important;
+    right: 0 !important;
+  }
+}
